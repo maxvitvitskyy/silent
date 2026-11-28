@@ -20,7 +20,17 @@ if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /\.localhost
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
   gtag('js', new Date());
-  gtag('config', 'G-L60PG6EF3E');
+  /* Owner's own devices: open any page once with ?me=1 (undo with ?me=0). The device is then sent as
+     traffic_type=internal and the GA "Internal traffic" data filter keeps it out of the reports. A device
+     flag, not an IP rule, because iCloud Private Relay keeps changing the owner's IP and city. */
+  var me = false;
+  try {
+    var q = new URLSearchParams(location.search).get('me');
+    if (q === '1') localStorage.setItem('silent_me', '1');
+    if (q === '0') localStorage.removeItem('silent_me');
+    me = localStorage.getItem('silent_me') === '1';
+  } catch (e) {}
+  gtag('config', 'G-L60PG6EF3E', me ? { traffic_type: 'internal' } : {});
 </script>
 <!-- Microsoft Clarity — офіційний код проєкту, без змін. -->
 <script type="text/javascript">
