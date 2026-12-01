@@ -97,7 +97,7 @@ CARDS = {
  'impostor': ('Гра «Імпостер» у навушниках Silent Disco', 'The Impostor game in Silent Disco headphones'),
  'hotel': ('Готель і ресорт: тиха вечірка в навушниках Silent Disco', 'A hotel and resort: a quiet party in Silent Disco headphones'),
  'listening': ('Презентація релізу: прослуховування в навушниках Silent Disco', 'A release presentation: a listening session in Silent Disco headphones'),
- 'theatre': ('Іммерсивний театр у навушниках Silent Disco', 'Immersive theatre in Silent Disco headphones'),
+ 'theatre': ('Імерсивний театр у навушниках Silent Disco', 'Immersive theatre in Silent Disco headphones'),
  'drivein': ('Драйв-ін кіно: звук у навушниках Silent Disco', 'Drive-in cinema: sound in Silent Disco headphones'),
 }
 

@@ -650,7 +650,7 @@ T = {
 'Ярмарки та маркети': 'Fairs and markets',
 'Музична зона просто серед рядів — гості танцюють, а торгівля поруч іде своїм ходом.':
   'A music zone right among the stalls — guests dance while trading carries on beside them.',
-'Іммерсивні театри': 'Immersive theatre',
+'Імерсивні театри': 'Immersive theatre',
 'Голос акторів і саундтрек звучать просто у вусі глядача. Сцену можна розгорнути навіть просто неба.':
   "The actors' voices and the soundtrack play right in the audience's ear. The stage can be set up even in the open air.",
 'Спортивні події': 'Sports events',
@@ -1158,7 +1158,7 @@ EXPERIENCE_URLS = {
     'Виставки та експо': '/experiences/expo/',
     'Презентація релізу': '/experiences/release/',
     'Модні покази': '/experiences/fashion/',
-    'Іммерсивні театри': '/experiences/immersive-theatre/',
+    'Імерсивні театри': '/experiences/immersive-theatre/',
     'Музичні коледжі': '/experiences/music-colleges/',
     'Драйв-ін формат': '/experiences/drive-in/',
     'Камерні концерти': '/experiences/chamber-concerts/',
@@ -1225,7 +1225,7 @@ EXPERIENCE_CATEGORIES = [
                                         'Майстеркласи']),
     ('faith',     'Церкви й табори',   ['Церковні служби та зібрання',
                                         'Церковні та молодіжні табори']),
-    ('culture',   'Культура',          ['Музеї та галереї', 'Екскурсії', 'Іммерсивні театри',
+    ('culture',   'Культура',          ['Музеї та галереї', 'Екскурсії', 'Імерсивні театри',
                                         'Камерні концерти', 'Кіно просто неба', 'Презентація релізу',
                                         'Музичні коледжі',
                                         'Виставки та експо',
@@ -1305,7 +1305,7 @@ EXPERIENCE_ORDER = [
     'Виставки та експо',
     'Презентація релізу',
     'Модні покази',
-    'Іммерсивні театри',
+    'Імерсивні театри',
     'Музичні коледжі',
     'Драйв-ін формат',
 ]
