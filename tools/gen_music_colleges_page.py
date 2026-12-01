@@ -160,9 +160,9 @@ rep_re(r'(<ul class="gear-steps gear-steps--plain">\n).*?(\n      </ul>)',
     '        <li><span>технічний супровід протягом репетиції.</span></li>'
     r'\g<2>')
 rep('class="s-main" src="../../images/conferences/konferentsiya-hala-vecheria-stoly.webp" alt="Накриті столи в залі, на столах бездротові навушники Silent Disco"',
-    'class="s-main" src="%s%s" alt="У коридорі коледжу студентці видають бездротові навушники SILENT"' % (IMG, HANDOUT))
+    'class="s-main" src="%s%s" alt="У коридорі коледжу студентові з гітарним кейсом видають бездротові навушники SILENT"' % (IMG, HANDOUT))
 rep('class="s-a" src="../../images/conferences/konferentsiya-audytoriya-v-synikh-navushnykakh.webp" alt="Повна зала учасників конференції слухає виступ у світних синіх навушниках Silent Disco"',
-    'class="s-a" src="%s%s" alt="Викладач із мікрофоном-гарнітурою говорить до студентів у навушниках SILENT"' % (IMG, MIC))
+    'class="s-a" src="%s%s" alt="Викладач із мікрофоном-гарнітурою говорить до гурту в навушниках SILENT"' % (IMG, MIC))
 rep('class="s-b" src="../../images/conferences/konferentsiya-velyka-zala-z-navushnykamy-na-stiltsyakh.webp" alt="Велика конференц-зала: на кожному стільці висять сині навушники Silent Disco, на сцені три екрани"',
     'class="s-b" src="%s%s" alt="Технік SILENT підключає мікшерний пульт колективу до передавача"' % (IMG, TECH))
 

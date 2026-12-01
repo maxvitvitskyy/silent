@@ -8785,6 +8785,9 @@ body:has(.legal-toc){overflow-x:clip}
 .scen-cards--six{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:999px){.scen-cards--six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599px){.scen-cards--six{grid-template-columns:minmax(0,1fr)}}
+/* Три картки сценаріїв (.scen-cards--three, «Драйв-ін»): три в ряд на десктопі, далі по одній, щоб не лишати порожню клітинку. */
+.scen-cards--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:999px){.scen-cards--three{grid-template-columns:minmax(0,1fr)}}
 
 /* Стаття: розділ із прапорцем nosplit (.art-nosplit) не розриває абзац між колонками, щоб речення не обривалось на стику. */
 .art-nosplit .art-flow p{break-inside:avoid}

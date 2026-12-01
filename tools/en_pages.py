@@ -8518,3 +8518,103 @@ for _k, _v in list(_MUSC2.items()):
     T_PAGE_ALL[_k] = _v
     if '<a href="/' in _k:
         T_PAGE_ALL[_en_href(_k)] = _en_href(_v)
+
+_MUSC3 = {
+'У коридорі коледжу студентові з гітарним кейсом видають бездротові навушники SILENT': 'A student with a guitar case receives wireless SILENT headphones in a college corridor',
+'Викладач із мікрофоном-гарнітурою говорить до гурту в навушниках SILENT': 'A teacher with a headset microphone talks to a band in SILENT headphones',
+}
+for _k, _v in list(_MUSC3.items()):
+    if _k in T_PAGE_ALL: continue
+    T_PAGE_ALL[_k] = _v
+
+# ---------- Драйв-ін формат (/experiences/drive-in/, 30.11.2026) ----------
+_DRV = {
+'Автокіно в навушниках: драйв-ін без колонок | SILENT': 'Drive-in cinema in headphones: no speakers needed | SILENT',
+'Драйв-ін у бездротових навушниках: автокіно, де звук фільму чують лише глядачі, і вечірка біля машин на трьох музичних каналах. Київ і по Україні.': 'A drive-in in wireless headphones: a car cinema where only the audience hears the film, and a party by the cars on three music channels. Kyiv and across Ukraine.',
+'Драйв-ін і автокіно в бездротових навушниках | SILENT': 'Drive-in cinema in wireless headphones | SILENT',
+'Звук фільму звучить у навушниках глядачів, а після сеансу парковка стає танцполом.': 'The film sound plays in the audience’s headphones, and after the screening the car park becomes a dance floor.',
+'Глядачі в навушниках SILENT дивляться кіно на великому екрані з відкритих багажників машин': 'Audience members in SILENT headphones watch a film on a big screen from open car boots',
+'Бездротові навушники SILENT для автокіно й драйв-іну': 'Wireless SILENT headphones for drive-in cinema',
+'Звук фільму й музика в навушниках на драйв-іні': 'Film sound and music in headphones at a drive-in',
+'Організатори автокіно, кінопоказів і подій на майданчиках': 'Organisers of drive-in cinemas, screenings and outdoor events',
+'<span class="t-lead">Автокіно<br>і драйв-ін<br>у навушниках</span> <span class="t-sub">звук фільму без колонок і магнітол</span>': '<span class="t-lead">Drive-in<br>cinema in<br>headphones</span> <span class="t-sub">film sound without speakers or car radios</span>',
+'На драйв-іні звук фільму звучить у бездротових навушниках глядачів, тож не треба налаштовувати автомагнітоли чи ставити колонки біля екрана. Сидіти можна в машині, у відкритому багажнику чи на розкладному стільці поруч. Після сеансу ті самі навушники перетворюють парковку на танцпол. SILENT привозить навушники, підключає звук і супроводжує вечір.': 'At a drive-in the film sound plays in the audience’s wireless headphones, so there is no need to tune car radios or put speakers by the screen. People can sit in the car, in an open boot or on a folding chair beside it. After the screening the same headphones turn the car park into a dance floor. SILENT brings the headphones, connects the sound and supports the evening.',
+'Обговорити драйв-ін': 'Discuss your drive-in',
+'<b>Звук фільму</b> <span>у навушниках кожного.</span>': '<b>Film sound</b> <span>in every headset.</span>',
+'Коли кіно дивляться з машини': 'When the film is watched from a car',
+'Класичне автокіно передає звук через автомагнітоли: треба налаштувати частоту й весь вечір тримати машину ввімкненою. А колонки біля екрана гучні для перших рядів і тихі для останніх.': 'A classic drive-in sends the sound through car radios: you have to tune the frequency and keep the car on all evening. Speakers by the screen are loud for the front rows and quiet for the back.',
+'У навушниках SILENT кожен глядач чує фільм однаково, де б не стояла машина. Сидіти можна в салоні, у відкритому багажнику чи на стільці поруч, а гучність кожен ставить під себе.': 'In SILENT headphones every viewer hears the film the same way wherever the car is parked. People can sit inside, in an open boot or on a chair beside it, and everyone sets their own volume.',
+'Коли фільм завершиться, ті самі навушники стануть танцполом: на одному каналі діджей, на інших плейлисти SILENT.': 'When the film ends, the same headphones become a dance floor: a DJ on one channel, SILENT playlists on the others.',
+'Кожна машина чує фільм однаково, а після сеансу парковка стає танцполом.': 'Every car hears the film the same way, and after the screening the car park becomes a dance floor.',
+'Пара в навушниках SILENT дивиться кіно з відкритого багажника позашляховика': 'A couple in SILENT headphones watches a film from the open back of an SUV',
+'Глядачка в навушниках SILENT дивиться фільм із вікна машини': 'A viewer in SILENT headphones watches the film from a car window',
+'Глядач у навушниках SILENT на розкладному стільці біля машини дивиться на екран': 'A viewer in SILENT headphones on a folding chair by a car watches the screen',
+'Як провести драйв-ін у навушниках': 'How to run a drive-in in headphones',
+'Автокіно': 'Drive-in cinema',
+'Великий екран, ряди машин і звук фільму в навушниках: дивитися можна з салону, багажника чи розкладного стільця.': 'A big screen, rows of cars and the film sound in headphones: watch from inside the car, from the boot or from a folding chair.',
+'Гості драйв-іну спілкуються біля машин до початку сеансу, на всіх навушники SILENT': 'Drive-in guests chat by their cars before the screening, all wearing SILENT headphones',
+'Музика до сеансу': 'Music before the film',
+'Поки гості з’їжджаються й темніє, у навушниках грають плейлисти SILENT, тож чекати фільму не нудно.': 'While guests arrive and it gets dark, SILENT playlists play in the headphones, so waiting for the film is never dull.',
+'Гості танцюють між рядами машин у навушниках SILENT червоного й зеленого кольору': 'Guests dance between rows of cars in red and green SILENT headphones',
+'Автовечірка біля машин': 'A party by the cars',
+'Гості танцюють між рядами машин, а музика звучить лише в навушниках: каналів три, і кожен обирає свій.': 'Guests dance between the rows of cars, and the music plays only in the headphones: there are three channels, and everyone picks their own.',
+'Після фільму гості танцюють перед екраном драйв-іну в навушниках SILENT': 'After the film, guests dance in front of the drive-in screen in SILENT headphones',
+'Кіно, а потім вечірка': 'A film, then a party',
+'Після фінальних титрів ті самі навушники перемикаються на музику, і простір перед екраном стає танцполом.': 'After the end credits the same headphones switch to music, and the space in front of the screen becomes a dance floor.',
+'Як працюють навушники на драйв-іні': 'How the headphones work at a drive-in',
+'<b>Звук фільму</b> <span>Відеосигнал і звук дає організатор показу, а SILENT підключає звук до передавача.</span>': '<b>Film sound</b> <span>The screening organiser provides the video and sound, and SILENT connects the sound to the transmitter.</span>',
+'<b>Однаково для всіх машин</b> <span>Звук іде в бездротові навушники, тож перші й останні ряди чують фільм однаково.</span>': '<b>The same for every car</b> <span>The sound goes to wireless headphones, so the front and back rows hear the film the same way.</span>',
+'<b>Три канали для вечірки</b> <span>Після фільму на одному каналі діджей, на інших плейлисти. Гість перемикає канал одним дотиком.</span>': '<b>Three channels for the party</b> <span>After the film, a DJ plays on one channel and playlists on the others. Guests switch channels with one touch.</span>',
+'<b>Гучність у кожного своя</b> <span>У навушниках є регулятор гучності, тож кожен налаштовує звук під себе.</span>': '<b>Everyone sets their own volume</b> <span>The headphones have a volume control, so everyone adjusts the sound to suit them.</span>',
+'Звук драйв-іну беремо на себе': 'We take care of the drive-in sound',
+'Ви організовуєте майданчик, екран і показ, а <a href="/">SILENT</a> відповідає за звук: навушники, канали й супровід.': 'You organise the venue, the screen and the screening, and <a href="/">SILENT</a> takes care of the sound: headphones, channels and support.',
+'бездротові навушники для глядачів із регулятором гучності;': 'wireless headphones for the audience with a volume control;',
+'підключення звуку фільму до передавача;': 'connecting the film sound to the transmitter;',
+'до трьох каналів для музики до й після сеансу;': 'up to three channels for music before and after the film;',
+'видача навушників на в’їзді й збір після показу;': 'handing out headphones at the entrance and collecting them after the screening;',
+'технічний супровід протягом вечора.': 'technical support throughout the evening.',
+'На в’їзді на драйв-ін водію через вікно видають бездротові навушники SILENT': 'At the drive-in entrance, a driver receives wireless SILENT headphones through the car window',
+'Ведуча з мікрофоном-гарнітурою вітає гостей драйв-іну перед фільмом': 'A host with a headset microphone welcomes drive-in guests before the film',
+'Технік SILENT підключає звук фільму до передавача біля проєктора': 'A SILENT technician connects the film sound to the transmitter next to the projector',
+'Від дати до першого кадру': 'From the date to the first frame',
+'Починаємо з майданчика, кількості машин і програми вечора. На цій основі підбираємо комплект і канали.': 'We start with the venue, the number of cars and the evening programme. Based on that, we choose the kit and the channels.',
+'Драйв-ін уночі: ряди машин перед великим екраном, глядачі в навушниках SILENT': 'A drive-in at night: rows of cars in front of a big screen, the audience in SILENT headphones',
+'Дізнаємося дату, майданчик, програму (кіно, музика, вечірка) і орієнтовну кількість машин і гостей.': 'We find out the date, the venue, the programme (film, music, party) and the approximate number of cars and guests.',
+'Визначаємо кількість навушників, канали й те, як ви передасте нам звук фільму.': 'We agree on the number of headphones, the channels and how you will hand us the film sound.',
+'Погоджуємо логістику, час налаштування й видачу навушників на в’їзді.': 'We agree on logistics, setup time and handing out headphones at the entrance.',
+'Супроводжуємо вечір': 'We support the evening',
+'Підключаємо звук, перевіряємо його разом із вашою командою, видаємо навушники й збираємо комплект після показу відповідно до узгодженого пакета.': 'We connect the sound, check it together with your team, hand out the headphones and collect the kit after the screening according to the agreed package.',
+'Драйв-ін лише один із форматів. У розділі «<a href="/experiences/">Тихі враження</a>» є й інші: <a href="/experiences/outdoor-cinema/">кіно просто неба</a>, <a href="/experiences/festivals/">фестивалі</a>, <a href="/experiences/public-spaces/">громадські простори</a> і <a href="/experiences/dj-set/">діджей-сет наживо</a>. Поради шукайте в <a href="/blog/">блозі</a>: <a href="/blog/yak-orhanizuvaty-kinopokaz-prosto-neba/">як організувати кінопоказ просто неба</a> і <a href="/blog/kino-prosto-neba-u-dvori-terasi/">кіно просто неба у дворі чи на терасі</a>.': 'A drive-in is just one of our formats. The «<a href="/experiences/">Quiet Experiences</a>» section has others: <a href="/experiences/outdoor-cinema/">outdoor cinema</a>, <a href="/experiences/festivals/">festivals</a>, <a href="/experiences/public-spaces/">public spaces</a> and <a href="/experiences/dj-set/">live DJ sets</a>. Tips are in our <a href="/blog/">blog</a> (in Ukrainian): how to organise an outdoor screening and outdoor cinema in a courtyard or on a terrace.',
+'Поширені запитання про драйв-ін і автокіно в навушниках': 'Frequently asked questions about a drive-in cinema in headphones',
+'Навіщо навушники, якщо є автомагнітола?': 'Why headphones if there is a car radio?',
+'Магнітолу треба налаштувати на частоту й весь вечір тримати машину ввімкненою. У навушниках звук однаковий для всіх, а дивитися можна й поза салоном: у багажнику чи на стільці поруч.': 'A car radio has to be tuned to a frequency, and the car has to stay on all evening. In headphones the sound is the same for everyone, and people can watch outside the car too: from the boot or a chair beside it.',
+'Хто забезпечує екран і фільм?': 'Who provides the screen and the film?',
+'Організатор: екран, проєктор, відеосигнал і право на публічний показ фільму. SILENT відповідає за навушники, підключення звуку й технічний супровід.': 'The organiser: the screen, the projector, the video signal and the right to show the film publicly. SILENT is responsible for the headphones, connecting the sound and technical support.',
+'Чи можна після фільму влаштувати вечірку?': 'Can we throw a party after the film?',
+'Так. Каналів три: на одному діджей, на інших плейлисти SILENT. Діджея запрошуєте ви, а гості самі перемикають канали одним дотиком.': 'Yes. There are three channels: a DJ on one, SILENT playlists on the others. You invite the DJ, and guests switch channels themselves with one touch.',
+'Де можна провести драйв-ін?': 'Where can a drive-in take place?',
+'На парковці, полі, майданчику біля ТРЦ чи на території бази відпочинку. Дозвіл на подію дає власник території чи місцева влада, його отримує організатор.': 'In a car park, a field, an area by a shopping centre or on the grounds of a holiday resort. Permission is given by the landowner or local authorities, and the organiser obtains it.',
+'Скільки коштує драйв-ін у навушниках?': 'How much does a drive-in in headphones cost?',
+'Скільки коштує драйв-ін у навушниках': 'How much does a drive-in in headphones cost',
+'Близько 30 хвилин на місці. Звук перевіряємо разом із вашою командою до в’їзду перших машин.': 'About 30 minutes on site. We check the sound together with your team before the first cars drive in.',
+'Плануєте автокіно чи драйв-ін? Обговорімо звук': 'Planning a drive-in cinema? Let’s talk about the sound',
+'Розкажіть про майданчик і кількість машин, і ми підкажемо, скільки потрібно навушників і каналів.': 'Tell us about the venue and the number of cars, and we will suggest how many headphones and channels you need.',
+'Обговорити <span class="em">навушники</span> для драйв-іну': 'Discuss <span class="em">headphones</span> for your drive-in',
+'<option selected>Драйв-ін</option>': '<option selected>Drive-in</option>',
+}
+for _k, _v in list(_DRV.items()):
+    if _k in T_PAGE_ALL: continue
+    T_PAGE_ALL[_k] = _v
+    if '<a href="/' in _k:
+        T_PAGE_ALL[_en_href(_k)] = _en_href(_v)
+
+# ---------- Драйв-ін: три картки сценаріїв (01.12.2026) ----------
+_DRV3 = {
+'Музика й оголошення до сеансу': 'Music and announcements before the film',
+'Поки гості з’їжджаються й темніє, у навушниках грають плейлисти SILENT, а між треками можуть звучати оголошення, подяки партнерам чи рекламні ролики.': 'While guests arrive and it gets dark, SILENT playlists play in the headphones, and between tracks there can be announcements, thanks to partners or promotional spots.',
+'Вечірка після кіно біля машин': 'A party by the cars after the film',
+'Після фінальних титрів ті самі навушники перемикаються на музику: гості танцюють між рядами машин, на одному каналі діджей, на інших плейлисти SILENT.': 'After the end credits the same headphones switch to music: guests dance between the rows of cars, a DJ on one channel and SILENT playlists on the others.',
+}
+for _k, _v in list(_DRV3.items()):
+    if _k in T_PAGE_ALL: continue
+    T_PAGE_ALL[_k] = _v
