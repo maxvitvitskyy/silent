@@ -420,6 +420,59 @@ body.dragging{cursor:grabbing!important}body.dragging *{cursor:grabbing!importan
 .more[open] summary svg.i{transform:rotate(90deg)}
 .more .in{display:grid;gap:12px;margin-top:12px}
 .more .cnt{color:var(--accent)}
+/* Конструктор: правила каналу. Мова — сегмент (вибір один), енергія — плитки з індикатором рівня, десятиліття — рівна сітка, решта — чіпи. */
+.rules{gap:16px;grid-template-columns:minmax(0,1fr)}
+.rules .rg{display:block}
+.rules .gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rules .gl{display:block;margin:0;font:600 12.5px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink-muted)}
+.rules .gs{font:500 11.5px/1.2 var(--body);color:var(--ink-subtle);white-space:nowrap}
+.rules .gs.on{color:var(--accent);font-weight:700}
+.rules .chips.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--hair)}
+.rules .seg .c{border:0;border-radius:9px;padding:8px 10px;text-align:center;justify-content:center;font-weight:600;background:transparent}
+.rules .seg .c:hover{background:rgba(255,255,255,.06)}
+.rules .seg .c[aria-pressed=true]{background:var(--accent);color:var(--ink-on-accent,#0b0b0f)}
+.rules .chips.en{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rules .en .c{display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 2px 8px;border-radius:12px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.rules .eb{display:flex;align-items:flex-end;gap:2px;height:15px}
+.rules .eb b{width:4px;border-radius:1.5px;background:rgba(255,255,255,.16)}
+.rules .eb b:nth-child(1){height:5px}.rules .eb b:nth-child(2){height:7px}.rules .eb b:nth-child(3){height:9px}.rules .eb b:nth-child(4){height:12px}.rules .eb b:nth-child(5){height:15px}
+.rules .eb b.on{background:currentColor}
+.rules .chips.dc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.rules .dc .c{padding:8px 4px;text-align:center;justify-content:center;border-radius:10px}
+.rules .more summary{padding:2px 0}
+.rules .more .in{gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+/* Бібліотека: фільтри в бічній колонці — той самий вигляд груп, що й у конструкторі */
+.fg.lf .gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.fg.lf .gl{display:block;margin:0;font:600 12.5px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink-muted)}
+.fg.lf .gs{font:500 11.5px/1.2 var(--body);color:var(--ink-subtle);white-space:nowrap}
+.fg.lf .gs.on{color:var(--accent);font-weight:700}
+.fg.lf{margin-bottom:16px}
+.chips.lseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--hair)}
+.chips.lseg .c{border:0;background:transparent;font-weight:600;padding:8px 2px;font-size:11.5px;border-radius:9px}
+.chips.lseg .c:hover{background:rgba(255,255,255,.06)}
+.chips.lseg .c[aria-pressed=true]{background:var(--accent);color:var(--ink-on-accent,#0b0b0f)}
+.chips.lseg .c,.chips.ldc .c{display:flex;justify-content:center;align-items:center;text-align:center;padding:8px 6px;border-radius:10px}
+.chips.len{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chips.len .c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px 7px;border-radius:10px}
+.chips.len .eb{display:flex;align-items:flex-end;gap:2px;height:15px}
+.chips.len .eb b{width:4px;border-radius:1.5px;background:rgba(255,255,255,.16)}
+.chips.len .eb b:nth-child(1){height:5px}.chips.len .eb b:nth-child(2){height:7px}.chips.len .eb b:nth-child(3){height:9px}.chips.len .eb b:nth-child(4){height:12px}.chips.len .eb b:nth-child(5){height:15px}
+.chips.len .eb b.on{background:currentColor}
+.chips.len .n{font:700 11.5px/1 var(--body)}
+.chips.ldc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chips.ldc .c{padding:8px 2px;font-size:11.5px;white-space:nowrap}
+@media (max-width:720px){
+  .chips.lseg,.chips.len,.chips.ldc{display:grid;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+  .chips.lseg .c,.chips.ldc .c,.chips.len .c{min-height:44px}
+}
+@media (max-width:720px){
+  .rules .chips.seg,.rules .chips.en,.rules .chips.dc{display:grid;overflow:visible;margin:0;padding:3px;scroll-snap-type:none}
+  .rules .chips.en,.rules .chips.dc{padding:0}
+  .rules .chips.dc{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rules .en .c{min-height:56px;padding:9px 2px}
+  .rules .seg .c,.rules .dc .c{min-height:40px}
+}
+
 .toggle{display:inline-flex;align-items:center;gap:0;font:600 12px/1 var(--body);color:var(--ink-muted)}
 .toggle>i{margin-right:8px}
 .toggle i{width:34px;height:20px;border-radius:var(--r-pill);background:rgba(255,255,255,.14);position:relative;transition:background .2s}
@@ -1353,9 +1406,23 @@ function presetItem(p,current,del){
 }
 /* Фільтри бібліотеки: у бічній панелі на широкому екрані й розгорткою над таблицею на вузькому */
 function libFiltersHTML(){
-  const grp=(k,label,opts)=>`<div class="fg"><span class="gl">${label}</span><div class="chips">${opts.map(([v,l])=>`<button class="c" data-lk="${k}" data-v="${v}" aria-pressed="${S.lib[k].includes(k==='e'?+v:v)}">${l}</button>`).join('')}</div></div>`;
+  /* Усі групи — множинний вибір. Підсумок справа від назви: «усі» (фільтр не діє) або скільки обрано. Енергія — плитки з індикатором рівня,
+     десятиліття — рівна сітка, решта — чіпи. */
+  const on=(k,v)=>S.lib[k].includes(k==='e'?+v:v);
+  const sum=(k,of)=>S.lib[k].length?`<span class="gs on">${S.lib[k].length}${of?' з '+of:''}</span>`:'<span class="gs">усі</span>';
+  const bars=e=>`<span class="eb" aria-hidden="true">${[1,2,3,4,5].map(n=>`<b${n<=e?' class="on"':''}></b>`).join('')}</span>`;
+  const btn=(k,v,inner,extra='')=>`<button class="c" data-lk="${k}" data-v="${v}" aria-pressed="${on(k,v)}"${extra}>${inner}</button>`;
+  const grp=(k,label,of,cls,opts,inner)=>`<div class="fg lf"><div class="gh"><span class="gl">${label}</span>${sum(k,of)}</div><div class="chips ${cls}" role="group" aria-label="${label}">${opts.map(o=>inner?inner(o):btn(k,o[0],o[1])).join('')}</div></div>`;
+  /* Мова: вибір один (Українське / Усі / Міжнародне), «Усі» знімає фільтр; обидва значення разом теж означають «Усі» */
+  const lg=S.lib.lang, cur=lg.length===1?lg[0]:'all', lname={ua:'українське',int:'міжнародне',all:'усі'}[cur];
+  const langGrp=()=>`<div class="fg lf"><div class="gh"><span class="gl">Мова</span><span class="gs${cur!=='all'?' on':''}">${lname}</span></div><div class="chips lseg" role="group" aria-label="Мова">${[['ua','Українське'],['all','Усі'],['int','Міжнародне']].map(([v,l])=>`<button class="c" data-lk="lang" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div></div>`;
   return `<div class="rh">Готові добірки</div><div class="chips fg">${POOLS.map(([l],i)=>`<button class="c" data-pool="${i}">${l}</button>`).join('')}</div>
-      <div class="rgap"></div><div class="rh">Фільтри</div>${grp('lang','Мова',[['ua','Українське'],['int','Міжнародне']])+grp('e','Енергія',[1,2,3,4,5].map(e=>[e,`${e} · ${EN[e]}`]))+grp('dec','Десятиліття',DEC)+grp('gen','Жанр',Object.entries(GEN))+grp('flag','Позначки',LFLAGS)}`;
+      <div class="rgap"></div><div class="rh">Фільтри</div>${
+    langGrp()
+   +grp('e','Енергія',5,'len',[1,2,3,4,5],e=>btn('e',e,`${bars(e)}<b class="n">${e}</b>`,` title="${e} · ${EN[e]}" aria-label="${e} · ${EN[e]}"`))
+   +grp('dec','Десятиліття',DEC.length,'ldc',DEC)
+   +grp('gen','Жанр',0,'',Object.entries(GEN))
+   +grp('flag','Позначки',0,'',LFLAGS)}`;
 }
 /* Бічна панель: згортається до самого плеєра (список пресетів / фільтрів ховається, плеєр лишається).
    Стан запам’ятовується в браузері. */
@@ -1752,18 +1819,24 @@ function renderBuilder(){
 }
 function rulesHTML(i){
   const ch=S.b.ch[i],r=ch.r;
-  const chip=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>`<button class="c" data-ri="${i}" data-rk="${k}" data-v="${v}" aria-pressed="${r[k].includes(k==='e'?+v:v)}">${l}</button>`).join('')}</div>`;
+  /* Одиночний вибір (мова) — сегмент; множинний вибір — плитки/чіпи. Підсумок справа від назви групи: «усі» або скільки обрано. */
+  const sum=(n,of)=>n?`<span class="gs on">${n}${of?' з '+of:''}</span>`:'<span class="gs">усі</span>';
+  const grp=(title,hint,body)=>`<div class="rg"><div class="gh"><span class="gl">${title}</span>${hint}</div>${body}</div>`;
+  const btn=(k,v,pressed,inner,extra='')=>`<button class="c${extra}" data-ri="${i}" data-rk="${k}" data-v="${v}" aria-pressed="${pressed}">${inner}</button>`;
+  const chip=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>btn(k,v,r[k].includes(k==='e'?+v:v),l)).join('')}</div>`;
+  const bars=e=>`<span class="eb" aria-hidden="true">${[1,2,3,4,5].map(n=>`<b${n<=e?' class="on"':''}></b>`).join('')}</span>`;
   const moreN=r.gen.length+r.flag.length+r.src.length;
+  const langName={all:'будь-яка',ua:'українське',int:'міжнародне'}[r.lang];
   return `<div class="rules">
     <button class="toggle" role="switch" aria-checked="${ch.on}" data-tog="${i}"><i></i>${ch.on?'Канал увімкнено':'Канал вимкнено'}</button>
-    ${ch.on?`<label><span class="gl">Назва каналу</span><input type="text" value="${esc(ch.n)}" data-name="${i}"></label>
-    <div><span class="gl">Мова</span><div class="chips">${[['all','Уся'],['ua','Українське'],['int','Міжнародне']].map(([v,l])=>`<button class="c" data-ri="${i}" data-rk="lang" data-v="${v}" aria-pressed="${r.lang===v}">${l}</button>`).join('')}</div></div>
-    <div><span class="gl">Енергія</span>${chip('e',[1,2,3,4,5].map(e=>[e,`${e} · ${EN[e]}`]))}</div>
-    <div><span class="gl">Десятиліття</span>${chip('dec',DEC)}</div>
+    ${ch.on?`<label class="rg"><span class="gh"><span class="gl">Назва каналу</span></span><input type="text" value="${esc(ch.n)}" data-name="${i}"></label>
+    ${grp('Мова',`<span class="gs${r.lang!=='all'?' on':''}">${langName}</span>`,`<div class="chips seg" role="group" aria-label="Мова">${[['all','Уся'],['ua','Українське'],['int','Міжнародне']].map(([v,l])=>btn('lang',v,r.lang===v,l)).join('')}</div>`)}
+    ${grp('Енергія',sum(r.e.length,5),`<div class="chips en" role="group" aria-label="Енергія">${[1,2,3,4,5].map(e=>btn('e',e,r.e.includes(e),`${bars(e)}<span>${EN[e]}</span>`)).join('')}</div>`)}
+    ${grp('Десятиліття',sum(r.dec.length,DEC.length),`<div class="chips dc" role="group" aria-label="Десятиліття">${DEC.map(([v,l])=>btn('dec',v,r.dec.includes(v),l)).join('')}</div>`)}
     <details class="more" data-more="${i}" ${S.moreOpen?.[i]||moreN?'open':''}><summary>${ic('chev')}Більше фільтрів${moreN?` <span class="cnt">· ${moreN}</span>`:''}</summary><div class="in">
-      <div><span class="gl">Жанр</span>${chip('gen',Object.entries(GEN))}</div>
-      <div><span class="gl">Позначки</span>${chip('flag',FLG)}</div>
-      <div><span class="gl">Вихідний список</span>${chip('src',SRC)}</div></div></details>`:''}</div>`;
+      ${grp('Жанр',sum(r.gen.length),chip('gen',Object.entries(GEN)))}
+      ${grp('Позначки',sum(r.flag.length),chip('flag',FLG))}
+      ${grp('Вихідний список',sum(r.src.length),chip('src',SRC))}</div></details>`:''}</div>`;
 }
 
 /* library */
@@ -1898,7 +1971,7 @@ function render(){
      Запам'ятовуємо позицію вікна й повертаємо її миттєво (scroll-behavior: smooth тут не можна). */
   const winY=window.scrollY;
   const keep={rail:document.getElementById('rail').scrollTop,lists:[...document.querySelectorAll('#main .list,#main .lib')].map(l=>l.scrollTop),tl:document.querySelector('.tlv-sc')?.scrollLeft??null};
-  document.querySelectorAll('.top [data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===S.view));
+  (window.__segBtns?window.__segBtns():document.querySelectorAll('.seg [data-view]')).forEach(b=>b.setAttribute('aria-selected',b.dataset.view===S.view));
   document.getElementById('hours').value=S.hours;document.getElementById('onlyDl').setAttribute('aria-checked',!!S.onlyDl);
   document.getElementById('main').className='main v-'+S.view;
   const R_={presets:renderPresets,builder:renderBuilder,library:renderLibrary};if(!R_[S.view])S.view='presets';R_[S.view]();
@@ -2015,6 +2088,7 @@ document.addEventListener('click',e=>{
   if(d.tog){const ch=S.b.ch[+d.tog];ch.on=!ch.on;delete S.ov.builder;render();return}
   if(d.rk){const r=S.b.ch[+d.ri].r,k=d.rk;let v=d.v;if(k==='e')v=+v;
     if(k==='lang')r.lang=v;else{const a=r[k],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1)}delete S.ov.builder;render();return}
+  if(d.lk==='lang'){S.lib.lang=d.v==='all'?[]:[d.v];render();return}
   if(d.lk){const k=d.lk;let v=d.v;if(k==='e')v=+v;const a=S.lib[k],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1);render();return}
   if(d.pool!=null){const q=S.lib.q;S.lib=Object.assign({q,lang:[],dec:[],gen:[],e:[],flag:[]},JSON.parse(JSON.stringify(POOLS[+d.pool][1])));render();return}
   if(d.sort){const k=d.sort;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='a'?1:-1};render();return}
@@ -2571,7 +2645,7 @@ render();
      Тепер: сторінка сама сповіщає про кінець render() (window.__afterRender, вставляє build_local.py), а дрібні зміни прямо в #main
      ловимо спостерігачем без subtree. Усе зливається в один виклик на кадр. */
   let afterQ=0;
-  function afterRender(){ if(afterQ) return; afterQ=requestAnimationFrame(()=>{ afterQ=0; placeBar(); ensureAllBtn(); ensureXfBtn(); ensureLockBtn(); ensureFadeBtn(); ensureProgBtn(); markCovers(); }); }
+  function afterRender(){ if(window.__layoutSync) window.__layoutSync(); if(afterQ) return; afterQ=requestAnimationFrame(()=>{ afterQ=0; placeBar(); ensureAllBtn(); ensureXfBtn(); ensureLockBtn(); ensureFadeBtn(); ensureProgBtn(); markCovers(); }); }
   window.__afterRender=afterRender;
   const mainEl=document.getElementById('main'); if(mainEl) new MutationObserver(afterRender).observe(mainEl,{childList:true});
   new MutationObserver(afterRender).observe(document.body,{childList:true});
@@ -3860,7 +3934,75 @@ render();
     new MutationObserver(place).observe(rail,{childList:true});
     window.addEventListener('load',()=>{ sync(); place(); });
   })();
-/* У док-панелі кнопки каналів стоять на висоту обкладинки альбому (52 px) */
+/* Нова розкладка (≥1181 px): вкладки «Пресети / Бібліотека / Конструктор» переїжджають у рядок кнопок над каналами, перемикач
+     «Лише скачані» і «Тривалість події» стають частиною блока зі статистикою в бічній колонці, а пошук — круглою іконкою, що
+     роз'їжджається при наведенні, як сусідні кнопки. Вузли ті самі (їх лише переносимо), тож код сторінки, що шукає їх за id, не ламається.
+     Сторінка перебудовує #main і #rail при кожному render(), тому розкладку відновлює __layoutSync (синхронно, до малювання). */
+  (function(){
+    const top=document.querySelector('header.top'), seg=top&&top.querySelector('.seg'), tools=top&&top.querySelector('.tools');
+    const rail=document.getElementById('rail'), shell=document.querySelector('.shell');
+    if(!top||!seg||!tools||!rail||!shell) return;
+    const mq=matchMedia('(min-width:1181px)');
+    const ctl=document.createElement('div'); ctl.id='railCtl';
+    const css=document.createElement('style'); css.textContent=`
+    @media (min-width:1181px){
+      body:not(:has(.shell.rail-off)){--top:0px}
+      body:not(:has(.shell.rail-off)) header.top{display:none}
+      #railBrand{height:76px;order:-3}
+      /* Один блок: зверху цифри бібліотеки, під ними два рядки налаштувань (підпис ліворуч, елемент керування праворуч) */
+      #railStats{order:-2;margin:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border-bottom:1px solid rgba(255,255,255,.07)}
+      #railStats li{padding:10px 4px 9px;gap:3px;font-size:11px;letter-spacing:.02em}
+      #railStats li b{font-size:17px}
+      #railCtl{order:-1;flex:none;display:flex;flex-direction:column;margin:0 0 14px;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-top:0;border-radius:0 0 16px 16px;background:rgba(255,255,255,.025)}
+      #railCtl .tools{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;margin:0;padding:0;background:none;border:0;border-radius:0}
+      #railCtl .tools .toggle,#railCtl .tools .field{box-sizing:border-box;width:100%;height:44px;margin:0;padding:0 10px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+        font:600 13px/1.2 var(--body,'Manrope',sans-serif);color:var(--ink-muted,#9aa1aa);white-space:nowrap;text-align:left;transition:background .2s,color .2s}
+      #railCtl .tools .toggle{flex-direction:row-reverse;border-radius:0;border-bottom:1px solid rgba(255,255,255,.06)}
+      #railCtl .tools .toggle .tl{flex:1;min-width:0;text-align:left}
+      #railCtl .tools .toggle:hover{background:rgba(255,255,255,.04);color:var(--ink,#eef0f2)}
+      #railCtl .tools .toggle[aria-checked=true]{color:var(--ink,#eef0f2)}
+      #railCtl .tools .toggle>i{flex:none;margin:0;width:36px;height:22px}
+      #railCtl .tools .toggle>i::after{top:3px;left:3px;width:16px;height:16px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+      #railCtl .tools .toggle[aria-checked=true]>i::after{transform:translateX(14px)}
+      #railCtl .tools .field::before{display:none}
+      #railCtl .tools .field .fl{flex:1;min-width:0;text-align:left}
+      #railCtl .tools .select{flex:none;height:30px;min-width:78px;padding:0 28px 0 12px;background-color:rgba(255,255,255,.07);background-position:right 10px center;border:1px solid rgba(255,255,255,.1);border-radius:999px;
+        font:700 13px/1 var(--body,'Manrope',sans-serif);color:var(--ink,#eef0f2);cursor:pointer;transition:background-color .2s,border-color .2s}
+      #railCtl .tools .select:hover{background-color:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22)}
+      #railCtl .tools .select:focus-visible,#railCtl .tools .toggle:focus-visible{outline:2px solid var(--accent,#d4ff3a);outline-offset:-2px}
+      /* вкладки в рядку кнопок: праворуч, поруч із «Таймлайн» і «Списки» */
+      .bar>.seg{order:3;margin:0 0 0 auto;flex:none}
+      .bar:has(>#tlView)>.seg{margin-left:0}
+      .bar:has(>.seg)>#tlView{order:2;margin-left:auto}
+      /* пошук: коло з іконкою; при наведенні/фокусі/наявному запиті роз'їжджається вправо ПОВЕРХ вільного місця (рядок не переноситься) */
+      .v-presets .bar .search{order:0;flex:0 0 40px;width:40px;height:40px;min-width:0;position:relative;display:block;color:#9aa1aa;z-index:4}
+      .v-presets .bar .search::before{content:"";position:absolute;left:0;top:0;width:40px;height:40px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+        transition:width .3s cubic-bezier(.2,.8,.2,1),background .25s ease,border-color .25s ease}
+      .v-presets .bar .search svg.i{position:absolute;left:11px;top:11px;transform:none;width:18px;height:18px;margin:0;color:inherit;z-index:1;pointer-events:none}
+      .v-presets .bar .search input{position:absolute;left:36px;top:1px;height:38px;width:0;min-width:0;padding:0;border:0;background:transparent;opacity:0;box-shadow:none;outline:0;color:#eef0f2;font:500 13.5px/1.2 var(--body,'Manrope',sans-serif);z-index:1;
+        transition:width .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+      .v-presets .bar .search:hover,.v-presets .bar .search:focus-within,.v-presets .bar .search:has(input:not(:placeholder-shown)){color:#eef0f2}
+      .v-presets .bar .search:hover::before,.v-presets .bar .search:focus-within::before,.v-presets .bar .search:has(input:not(:placeholder-shown))::before{width:268px;background:#20242a;border-color:rgba(255,255,255,.28)}
+      .v-presets .bar .search:hover input,.v-presets .bar .search:focus-within input,.v-presets .bar .search input:not(:placeholder-shown){width:226px;opacity:1}
+    }
+    @media (prefers-reduced-motion: reduce){.v-presets .bar .search,.v-presets .bar .search input{transition:none}}`;
+    document.head.appendChild(css);
+    function layout(){
+      const wide=mq.matches, railOn=!shell.classList.contains('rail-off');
+      if(wide&&railOn){ if(ctl.parentElement!==rail) rail.appendChild(ctl); if(tools.parentElement!==ctl) ctl.appendChild(tools); }
+      else if(tools.parentElement!==top) top.appendChild(tools);
+      const bar=document.querySelector('#main .bar');
+      if(wide&&bar){ if(seg.parentElement!==bar) bar.appendChild(seg); }
+      else if(seg.parentElement!==top) top.insertBefore(seg,tools.parentElement===top?tools:null);
+    }
+    window.__segBtns=()=>seg.querySelectorAll('[data-view]');   // render() викликається, коли вкладки ще відчеплені від документа
+    window.__layoutSync=layout;
+    new MutationObserver(layout).observe(shell,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(()=>{ if(ctl.parentElement!==rail&&mq.matches&&!shell.classList.contains('rail-off')) layout(); }).observe(rail,{childList:true});
+    (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(layout);
+    layout();
+  })();
+  /* У док-панелі кнопки каналів стоять на висоту обкладинки альбому (52 px) */
   (function(){ const st=document.createElement('style'); st.textContent=`
   body.lp-docked #lp .chips{height:52px;align-items:stretch}
   body.lp-docked #lp .chip{height:52px;min-height:52px;box-sizing:border-box;border-radius:16px;padding-top:0;padding-bottom:0}`; document.head.appendChild(st); })();
