@@ -1488,7 +1488,12 @@ function flipRender(fn,land){
     const cx=L?(()=>{const r=L.getBoundingClientRect();return r.left+r.width/2})():0;
     /* новые карты (повторы «Зациклити») з'являються по черзі, зліва направо, знизу вгору */
     const entered=new Map();
-    document.querySelectorAll(SEL).forEach(c=>{
+    /* ШВИДКІСТЬ: спершу ВСІ виміри, потім усі анімації. Раніше getBoundingClientRect() і animate() чергувались для кожної з сотень карток:
+       кожен animate() скидав розмітку, наступний замір примушував її перерахувати наново (10 тис. вузлів), і перемикання пресета тривало 8–16 с.
+       Картки, що були й стануть поза екраном, не анімуємо: їх не видно. */
+    const els=[...document.querySelectorAll(SEL)], vh=innerHeight, PAD=240;
+    const rects=els.map(c=>snap.has(kf(c))?c.getBoundingClientRect():null);
+    els.forEach((c,i)=>{
       const a=snap.get(kf(c));
       if(!a){
         if(!c.classList.contains('tlv-card')) return;
@@ -1496,9 +1501,10 @@ function flipRender(fn,land){
         c.animate([{opacity:0,transform:'translateY(16px) scale(.9)'},{opacity:1,transform:'none'}],{duration:520,delay:Math.min(n,24)*22,easing:EASE,fill:'backwards'});
         return;
       }
-      const b=c.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+      const b=rects[i],dx=a.left-b.left,dy=a.top-b.top;
       if(Math.abs(dx)<1&&Math.abs(dy)<1) return;
       const isLand=!!land&&kf(c)===land.id+'#0';
+      if(!isLand&&(a.bottom<-PAD||a.top>vh+PAD)&&(b.bottom<-PAD||b.top>vh+PAD)) return;   /* поза екраном до і після */
       const delay=isLand||!L?0:Math.min(Math.abs(b.left+b.width/2-cx)/160,6)*45;
       c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:isLand?DUR+80:DUR,delay,easing:EASE,fill:'backwards'});
     });
@@ -1903,7 +1909,7 @@ function render(){
   {const sc=document.querySelector('.tlv-sc');if(sc&&keep.tl!=null)sc.scrollLeft=keep.tl}
   if(Math.abs(window.scrollY-winY)>1)window.scrollTo({top:winY,left:0,behavior:'instant'});
   playM(MP);markBars();
-  save();
+  save();/*AFTER-RENDER*/window.__afterRender&&window.__afterRender();
 }
 /* Скляна капсула перемикача каналів: розмітка перебудовується при кожному render(), тож капсула
    малюється на попередньому каналі й одразу перепливає на новий. */
@@ -2560,7 +2566,16 @@ render();
   }
   document.body.appendChild(bar); placeBar();
   window.addEventListener('resize',placeBar);
-  new MutationObserver(()=>{ placeBar(); ensureAllBtn(); ensureXfBtn(); ensureLockBtn(); ensureFadeBtn(); ensureProgBtn(); markCovers(); }).observe(document.body,{childList:true,subtree:true});
+  /* Раніше тут стояв MutationObserver на ВЕСЬ body з subtree:true. Він робить кожне видалення вузла дорогим (у браузера на кожен вузол
+     створюється «тимчасовий» спостерігач), а сторінка при перемиканні пресета знищує й будує тисячі вузлів: перемикання тривало секунди.
+     Тепер: сторінка сама сповіщає про кінець render() (window.__afterRender, вставляє build_local.py), а дрібні зміни прямо в #main
+     ловимо спостерігачем без subtree. Усе зливається в один виклик на кадр. */
+  let afterQ=0;
+  function afterRender(){ if(afterQ) return; afterQ=requestAnimationFrame(()=>{ afterQ=0; placeBar(); ensureAllBtn(); ensureXfBtn(); ensureLockBtn(); ensureFadeBtn(); ensureProgBtn(); markCovers(); }); }
+  window.__afterRender=afterRender;
+  const mainEl=document.getElementById('main'); if(mainEl) new MutationObserver(afterRender).observe(mainEl,{childList:true});
+  new MutationObserver(afterRender).observe(document.body,{childList:true});
+  afterRender();
 
   // Гучність — тільки для чутного каналу; інші тихо грають
   try{ const v=parseFloat(localStorage.getItem('lpVol')); if(!isNaN(v)) vol=Math.min(1,Math.max(0,v)); }catch(_){}
@@ -3843,7 +3858,11 @@ render();
     new MutationObserver(place).observe(rail,{childList:true});
     window.addEventListener('load',()=>{ sync(); place(); });
   })();
-  window.__lpProgram={programData,programText,programHTML,parseProgram,importProgram};   // для перевірок у консолі
+/* У док-панелі кнопки каналів стоять на висоту обкладинки альбому (52 px) */
+  (function(){ const st=document.createElement('style'); st.textContent=`
+  body.lp-docked #lp .chips{height:52px;align-items:stretch}
+  body.lp-docked #lp .chip{height:52px;min-height:52px;box-sizing:border-box;border-radius:16px;padding-top:0;padding-bottom:0}`; document.head.appendChild(st); })();
+    window.__lpProgram={programData,programText,programHTML,parseProgram,importProgram};   // для перевірок у консолі
 
   function ensureProgBtn(){
     if($('lpProg')) return;
