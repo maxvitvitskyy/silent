@@ -2575,6 +2575,8 @@ render();
   window.__afterRender=afterRender;
   const mainEl=document.getElementById('main'); if(mainEl) new MutationObserver(afterRender).observe(mainEl,{childList:true});
   new MutationObserver(afterRender).observe(document.body,{childList:true});
+  /* бічна колонка переписує свій вміст (перемикач, пресети): плеєр усередині знищується, тож його треба повернути */
+  const railEl=document.getElementById('rail'); if(railEl) new MutationObserver(afterRender).observe(railEl,{childList:true});
   afterRender();
 
   // Гучність — тільки для чутного каналу; інші тихо грають
