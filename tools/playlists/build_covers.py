@@ -16,6 +16,10 @@ def norm(s):
 def key(a, t):
     return norm(a) + '|' + norm(t)
 
+def loose(a, t):
+    # назви з «/» і «?» у файлах (які не можна в імені файлу) збігаються за буквами й цифрами
+    return re.sub(r'[\W_]+', '', norm(a) + norm(t))
+
 # Рядки таблиці (та сама структура, що читає сторінка)
 rows = []
 with open(SRC / 'tracks.csv', encoding='utf-8-sig', newline='') as f:
@@ -45,11 +49,20 @@ for p in files:
         continue
     a, t = stem.split(' - ', 1)
     by_name.setdefault(key(a, t), []).append(p)
+by_loose = {}
+for p in files:
+    stem = p.stem
+    if ' - ' in stem:
+        a, t = stem.split(' - ', 1)
+        by_loose.setdefault(loose(a, t), []).append(p)
 
 OUT.mkdir(exist_ok=True)
+# ручні обкладинки для треків без файлу в READY (iTunes, перевірені за виконавцем); мапа: ключ -> шлях до jpg
+EXTRA = SRC / 'COVERS_EXTRA' / 'cover_extra.json'
+extra_map = json.loads(EXTRA.read_text(encoding='utf-8')) if EXTRA.exists() else {}
 mapping, missing, nocover = {}, [], []
 for tid, (a, t) in ids.items():
-    cands = by_name.get(key(a, t))
+    cands = by_name.get(key(a, t)) or by_loose.get(loose(a, t))
     if not cands:
         missing.append(tid)
         continue
@@ -64,6 +77,12 @@ for tid, (a, t) in ids.items():
         continue
     mapping[tid] = 'covers/' + fn
 
+for k, src_path in extra_map.items():
+    if k in mapping or k not in {key(a, t) for a, t in ids.values()}:
+        continue
+    fn = hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '.jpg'
+    (OUT / fn).write_bytes((SRC / src_path).read_bytes())
+    mapping[k] = 'covers/' + fn
 (HERE / 'covers' / 'map.json').write_text(json.dumps(mapping, ensure_ascii=False, indent=1), encoding='utf-8')
 print('рядків з ключем:', len(ids))
 print('з обкладинкою:', len(mapping))
