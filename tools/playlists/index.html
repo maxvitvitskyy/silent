@@ -540,7 +540,7 @@ body.dragging{cursor:grabbing!important}body.dragging *{cursor:grabbing!importan
 
 /* library */
 .lib{border:1px solid var(--hair);border-radius:var(--r-md);overflow:auto;max-height:calc(100vh - var(--top) - 150px)}
-.lh,.lr{display:grid;grid-template-columns:40px 40px minmax(0,2.4fr) 70px minmax(0,1fr) 120px 52px 64px 96px;gap:12px;align-items:center;padding:0 16px}
+.lh,.lr{display:grid;grid-template-columns:40px 40px minmax(0,2.4fr) 70px minmax(0,1fr) 120px 52px 96px;gap:12px;align-items:center;padding:0 16px}
 .lh{position:sticky;top:0;z-index:2;height:44px;border-bottom:1px solid var(--divider);background:#111113}
 .lh button,.lh span{font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-subtle);text-align:left;display:inline-flex;align-items:center;gap:4px}
 .lh button:hover{color:var(--ink)}
@@ -559,6 +559,7 @@ body.dragging{cursor:grabbing!important}body.dragging *{cursor:grabbing!importan
 .inch{display:inline-flex;align-items:center;gap:6px;font:700 10px/1 var(--display);letter-spacing:.8px;color:var(--c)}
 .inch svg.i{width:14px;height:14px;stroke-width:1.9}
 .inch.none{color:var(--ink-subtle);font:500 12px/1 var(--body);letter-spacing:0}
+.inch.est{opacity:.62}
 .fg{padding:0 10px;margin-bottom:18px}
 
 /* toast */
@@ -1247,6 +1248,8 @@ const DEF_B=()=>({from:'energy',ch:PRESETS[1].ch.map(c=>({on:true,n:c.n,r:JSON.p
 /* state */
 const S=Object.assign({view:'presets',preset:'energy',seed:7,ov:{},hours:4,mch:0,bq:'',b:DEF_B(),mine:[],loop:[false,false,false],
   lib:{q:'',lang:[],dec:[],gen:[],e:[],bpm:[],flag:[]},sort:{k:'a',d:1}},store.get('state',{}));
+/* Розділ «Позначки» і добірку «Звірити» прибрано з бібліотеки (14.12.2026): збережений стан не повинен лишати невидимий фільтр */
+if(S.lib&&Array.isArray(S.lib.flag))S.lib.flag=S.lib.flag.filter(f=>f!=='approx'&&f!=='multi');
 /* Старі збереження можуть мати правило без окремих полів (наприклад, без gen): без цього Конструктор падає */
 const RULE_DEF=()=>({lang:'all',e:[],bpm:[],dec:[],gen:[],flag:[],src:[],ids:[]});
 const fixRule=r=>{const o=Object.assign(RULE_DEF(),r||{});o.bpm=bpmFix(o.bpm);return o};
@@ -1495,8 +1498,7 @@ function libFiltersHTML(){
    +grp('e','Енергія',5,'len',[1,2,3,4,5],e=>btn('e',e,`${bars(e)}<b class="n">${e}</b>`,` title="${e} · ${EN[e]}" aria-label="${e} · ${EN[e]}"`))
    +`<div class="fg lf"><div class="gh"><span class="gl">Темп, BPM</span><span class="gs${S.lib.bpm.length?' on':''}" data-bpmsum="lib">${bpmTxt(S.lib.bpm)}</span></div>${bpmRangeHTML('lib',S.lib.bpm)}</div>`
    +grp('dec','Десятиліття',DEC.length,'ldc',DEC)
-   +grp('gen','Жанр',0,'',Object.entries(GEN))
-   +grp('flag','Позначки',0,'',LFLAGS)}`;
+   +grp('gen','Жанр',0,'',Object.entries(GEN))}`;
 }
 /* Бічна панель: згортається до самого плеєра (список пресетів / фільтрів ховається, плеєр лишається).
    Стан запам’ятовується в браузері. */
@@ -1522,7 +1524,7 @@ function notes(){
   return [['Дублі прибрано',`З ${RAW_LINES} рядків лишилось ${T.length} унікальних треків. Ще ${multi} стояли у двох списках одразу.`],
     ['Українського замало',`${ua.length} треків, ≈ ${fmtH(ua.length)}. Танцювальних (енергія 4–5) лише ${uaHot}.`],
     ['RED поповнювати першим',`На драйвовому каналі найбільше людей, і повтори там помітять першими.`],
-    ['Звірити перед завантаженням',`${appr} треків з позначкою ≈ або «версія?». Фільтр «Звірити» в бібліотеці.`]];
+    ['Звірити перед завантаженням',`${appr} треків з позначкою ≈ або «версія?». Їх видно в бібліотеці за цими позначками.`]];
 }
 
 /* presets & builder share one board */
@@ -1915,8 +1917,7 @@ function rulesHTML(i){
 }
 
 /* library */
-const POOLS=[['Українське',{lang:['ua']}],['80-ті',{dec:['80']}],['90-ті',{dec:['90']}],['2000-ні',{dec:['00']}],['2010+',{dec:['10','20']}],['Повільні',{e:[1,2]}],['Співають усі',{flag:['sing']}],['Сімейне',{flag:['kids']}],['Звірити',{flag:['approx']}],['Скачані',{flag:['dl']}],['Різдвяні',{flag:['xmas']}],['Новорічні',{flag:['ny']}],['Українські різдвяні та новорічні',{flag:['uaxmas']}],['Українські драйвові',{lang:['ua'],e:[4,5]}]];
-const LFLAGS=[['sing','Співають усі'],['kids','Сімейне'],['approx','Звірити рік / версію'],['multi','Було у 2 списках']];
+const POOLS=[['Українське',{lang:['ua']}],['80-ті',{dec:['80']}],['90-ті',{dec:['90']}],['2000-ні',{dec:['00']}],['2010+',{dec:['10','20']}],['Повільні',{e:[1,2]}],['Співають усі',{flag:['sing']}],['Сімейне',{flag:['kids']}],['Скачані',{flag:['dl']}],['Різдвяні',{flag:['xmas']}],['Новорічні',{flag:['ny']}],['Українські різдвяні та новорічні',{flag:['uaxmas']}],['Українські драйвові',{lang:['ua'],e:[4,5]}]];
 function libList(){
   const L=S.lib,q=L.q.trim().toLowerCase();
   const list=T.filter(t=>(!q||(t.a+' '+t.t).toLowerCase().includes(q))&&(!L.lang.length||L.lang.includes(t.ua?'ua':'int'))&&(!L.dec.length||L.dec.includes(dec(t)))
@@ -1927,6 +1928,10 @@ function libList(){
 function renderLibrary(){
   const sv=S.view,sp=S.preset;S.view='presets';S.preset='energy';const c=compute();S.view=sv;S.preset=sp;
   const where={};c.ids.forEach((l,i)=>l.forEach(id=>where[id]=i));
+  /* Святкові треки пресет «За енергією» не бере, але канал за рівнем енергії в них теж є: 1–2 BLUE, 3 GREEN, 5 RED,
+     4 — RED, якщо точна енергія не нижча за найнижчу в RED (так само ділить спільні треки allocate()). */
+  const fOf={};T.forEach(t=>fOf[t.id]=t.f);const redMin=Math.min(...(c.ids[0]||[]).map(id=>fOf[id]).filter(v=>v!=null));
+  const estCh=t=>t.e<=2?2:t.e===3?1:t.e===5?0:(t.f>=redMin?0:1);
   const list=libList(),active=Object.values(S.lib).some(v=>Array.isArray(v)?v.length:v);
   const sb=(k,l)=>{const on=S.sort.k===k;return `<button data-sort="${k}" aria-sort="${on?(S.sort.d>0?'ascending':'descending'):'none'}" aria-label="Сортувати: ${l}${on?(S.sort.d>0?', зараз за зростанням':', зараз за спаданням'):''}">${l}${on?(S.sort.d>0?' ↑':' ↓'):''}</button>`};
   /* на телефоні заголовка таблиці немає, тож сортування — окремим списком */
@@ -1940,13 +1945,12 @@ function renderLibrary(){
       <span class="hint tn">${list.length} з ${T.length}</span>${msort}<span class="grow"></span>
       ${active?`<button class="btn" id="clearLib">${ic('x')}<span class="t">Скинути фільтри</span></button>`:''}
       <button class="btn lime" id="copyLib">${ic('copy')}<span class="t">Копіювати список</span></button></div>
-    <div class="lib"><div class="lh"><span>#</span><span aria-hidden="true"></span>${sb('a','Виконавець · назва')}${sb('y','Рік')}<span class="hm">Жанр</span>${sb('e','Енергія')}${sb('b','BPM')}<span class="hm" title="Вихідні списки з таблиці: кольорові крапки R / G / B">Вихідні списки</span><span>Канал за енергією</span></div>
+    <div class="lib"><div class="lh"><span>#</span><span aria-hidden="true"></span>${sb('a','Виконавець · назва')}${sb('y','Рік')}<span class="hm">Жанр</span>${sb('e','Енергія')}${sb('b','BPM')}<span>Канал за енергією</span></div>
     ${list.length?list.map((t,n)=>{const w=where[t.id];return `<div class="lr" data-id="${esc(t.id)}"${w==null?'':` data-ch="${w}"`}><span class="num tn lnum">${n+1}</span>
       <span class="cov lcov" style="${covStyle(t)}" aria-hidden="true"></span>
       <div class="tt"><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}${t.remix?'<span class="flag">версія?</span>':''}</div></div>
       <span class="cell tn">${yr(t)}</span><span class="cell hm">${t.gs.map(x=>GEN[x]).join(', ')}</span><span class="hm">${enW(t.e)}</span><span class="cell tn hm" title="${t.bpm?t.bpm+' ударів на хвилину':'темп не визначено'}">${t.bpm??'·'}</span>
-      <span class="dots hm" aria-label="Вихідні списки">${[...t.src].map(s=>`<i class="dot" style="--c:${CH['RGB'.indexOf(s)].c}"></i>`).join('')}</span>
-      ${w==null?'<span class="inch none">поза</span>':`<span class="inch" style="--c:${CH[w].c}">${ic('hp')}${CH[w].lbl}</span>`}</div>`}).join('')
+      ${(()=>{const x=w??estCh(t);return x==null?'<span class="inch none">поза</span>':`<span class="inch${w==null?' est':''}" style="--c:${CH[x].c}"${w==null?' title="Святковий трек: у пресеті «За енергією» не грає, тут канал за його рівнем енергії"':''}>${ic('hp')}${CH[x].lbl}</span>`})()}</div>`}).join('')
       :'<div class="empty"><b>Нічого не знайдено</b>Приберіть частину фільтрів або змініть пошук.</div>'}</div>`;
   renderRail(c);
 }
