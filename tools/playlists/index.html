@@ -2728,6 +2728,37 @@ render();
   #lp.in-rail + .rh{margin-top:44px!important}
   #lp.in-rail .vol{display:none}
   #lp.in-rail .chip span{display:none}
+  /* Бічна панель: канали — плитки з обкладинкою треку, що зараз у них грає. Окрема обкладинка не потрібна:
+     назва й виконавець активного каналу стоять на всю ширину під плитками, керування — під смугою перемотки. */
+  #lp.in-rail{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"chips chips chips" "info info info" "bar bar bar" "cur ctl time";gap:0;row-gap:0}
+  #lp.in-rail .chips{gap:8px;margin-bottom:14px}
+  #lp.in-rail .chip{position:relative;display:block;aspect-ratio:1/1;height:auto;padding:0;border:0;border-radius:14px;overflow:hidden;background:#14171b;isolation:isolate;
+      transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  #lp.in-rail .chip .th{position:absolute;inset:0;z-index:0;background-color:#14171b;background-size:cover;background-position:center;
+      background-image:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%);
+      filter:saturate(.45) brightness(.5);transform:scale(1.02);transition:filter .45s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+  #lp.in-rail .chip:hover .th{filter:saturate(.75) brightness(.72)}
+  #lp.in-rail .chip.on .th{filter:none;transform:scale(1.06)}
+  #lp.in-rail .chip::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 38%,rgba(7,8,10,.82) 100%)}
+  #lp.in-rail .chip::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:box-shadow .3s}
+  #lp.in-rail .chip.on::before{box-shadow:inset 0 0 0 2px var(--c),inset 0 0 18px -6px var(--c)}
+  #lp.in-rail .chip:active{transform:scale(.96)}
+  #lp.in-rail .chip i{display:none}
+  #lp.in-rail .chip b{position:absolute;left:8px;bottom:12px;z-index:2;font-size:10px;letter-spacing:.09em;color:var(--c);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  #lp.in-rail .chip .lv{z-index:2;left:8px;right:8px;bottom:6px;height:2px;background:rgba(255,255,255,.14)}
+  #lp.in-rail .chip:focus-visible{outline-offset:3px}
+  #lp.in-rail .art{display:none}
+  #lp.in-rail .info{height:auto;margin:0 2px 8px}
+  #lp.in-rail .meta{height:auto;gap:2px;width:100%}
+  #lp.in-rail #lpTitle{font-size:15px}
+  #lp.in-rail #lpArtist{margin-top:0;font-size:12.5px}
+  #lp.in-rail .prog{display:contents}
+  #lp.in-rail #lpBar{grid-area:bar;height:16px;margin:0 2px}
+  #lp.in-rail #lpCur{grid-area:cur;justify-self:start;padding-left:2px;color:var(--mute);font-size:11.5px}
+  #lp.in-rail #lpTime{grid-area:time;justify-self:end;min-width:0;padding-right:2px;color:var(--mute);font-size:11.5px}
+  #lp.in-rail #lpTime b,#lp.in-rail #lpTime .sep{display:none}
+  #lp.in-rail .ctl{grid-area:ctl;height:auto;gap:8px;padding-top:2px}
+  @media(prefers-reduced-motion:reduce){#lp.in-rail .chip,#lp.in-rail .chip .th{transition:none}}
   @media(max-width:600px){#lp:not(.in-rail){left:8px;right:8px;width:auto;min-width:0;bottom:8px}#lp:not(.in-rail) .vol{display:none}}
   #lpPlay{flex:none;aspect-ratio:1/1}
   #lpFold{display:none;position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--mute);place-items:center;cursor:pointer}
@@ -2776,7 +2807,7 @@ render();
   const bar=document.createElement('div'); bar.id='lp';
   bar.innerHTML=`
     <div class="chips" role="group" aria-label="Канали">
-      ${NAMES.map((n,i)=>`<button class="chip" data-ch="${i}" style="--c:${chColor(i)}" aria-label="Слухати канал ${n}"><i></i><b>${n}</b><span>—</span></button>`).join('')}
+      ${NAMES.map((n,i)=>`<button class="chip" data-ch="${i}" style="--c:${chColor(i)}" aria-label="Слухати канал ${n}"><s class="th" aria-hidden="true"></s><i></i><b>${n}</b><span>—</span></button>`).join('')}
     </div>
     <div class="info"><span class="art" id="lpArt"></span><span class="meta"><span id="lpTitle"></span><span id="lpArtist">Натисніть обкладинку треку</span></span></div>
     <div class="ctl">
@@ -3109,6 +3140,8 @@ render();
       const i=+btn.dataset.ch, c=LCH[i];
       const row=c.idx>=0?c.queue[c.idx]:null;
       btn.classList.toggle('on', i===audible);
+      { const th=btn.querySelector('.th'); const img=c.welcome?('url('+WELCOV[c.i]+')'):(row?(c.cov||''):'');
+        if(th && th.dataset.img!==img){ th.dataset.img=img; th.style.backgroundImage=img||''; } btn.classList.toggle('has-art',!!img); }
       btn.querySelector('span').textContent= c.welcome ? 'Привітання SILENT' : (row ? infoOf(row).t : '—');
       btn.title= c.welcome ? `${c.name}: привітання SILENT` : (row ? `${c.name}: ${infoOf(row).a} — ${infoOf(row).t}` : `${c.name}: порожньо`);
     });
@@ -3201,7 +3234,7 @@ render();
     const a=A(); const d=a.duration||0, c=a.currentTime||0, p=d?c/d*100:0;
     $('lpFill').style.width=p+'%'; $('lpKnob').style.left=p+'%';
     $('lpBar').setAttribute('aria-valuenow',Math.round(p));
-    $('lpCur').textContent=fmt(c); $('lpTime').innerHTML='<b>'+fmt(c)+'</b> / '+fmt(d);
+    $('lpCur').textContent=fmt(c); $('lpTime').innerHTML='<b>'+fmt(c)+'</b><span class="sep"> / </span>'+fmt(d);
   }
   ['click','mousedown','mouseup','touchstart','touchend','pointerup','dblclick'].forEach(ev=>bar.addEventListener(ev,e=>{ e.stopPropagation(); },false));
   function seekTo(clientX){
