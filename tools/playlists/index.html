@@ -1070,6 +1070,8 @@ body.tl-mac .tlv-card:not(:hover):not(:focus-visible) .tlv-meta>em{display:none}
 .menu-tog:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .shell{transition:grid-template-columns .34s cubic-bezier(.2,.8,.2,1)}
 .shell.rail-off{grid-template-columns:0 minmax(0,1fr)}
+/* на вузьких екранах колонка display:none і не займає клітинку сітки: без явної колонки вміст падав у нульову першу й ставав смужкою 32 px */
+.shell.rail-off>#main{grid-column:2}
 .shell.rail-off .rail{visibility:hidden;pointer-events:none}
 .rail{transition:opacity .24s ease}
 .shell.rail-off .rail{opacity:0}
@@ -2162,6 +2164,8 @@ function render(){
   document.getElementById('hours').value=S.hours;document.getElementById('onlyDl').setAttribute('aria-checked',!!S.onlyDl);
   document.getElementById('main').className='main v-'+S.view;
   const R_={presets:renderPresets,builder:renderBuilder,library:renderLibrary};if(!R_[S.view])S.view='presets';R_[S.view]();
+  /* плеєр (локальна версія) живе в колонці: повертаємо його в неї до відновлення прокрутки, інакше колонка коротша й позиція обрізається */
+  window.__lpPlace&&window.__lpPlace();
   document.getElementById('rail').scrollTop=keep.rail;
   [...document.querySelectorAll('#main .list,#main .lib')].forEach((l,i)=>{if(keep.lists[i]!=null)l.scrollTop=keep.lists[i]});
   animInd();marquee();syncSel();timeline();
@@ -2914,6 +2918,9 @@ render();
     document.body.classList.toggle('lp-docked',!railShown && window.innerWidth>600);   // бічна панель прихована: плеєр стає нижньою смугою на всю ширину
   }
   document.body.appendChild(bar); placeBar();
+  /* сторінка викликає це одразу після перебудови бічної колонки, ДО повернення її прокрутки: без плеєра колонка коротша,
+     і збережена позиція обрізалась до нуля (колонка підскакувала вгору після руху повзунка BPM чи будь-якого фільтра) */
+  window.__lpPlace=placeBar;
   window.addEventListener('resize',placeBar);
   /* Раніше тут стояв MutationObserver на ВЕСЬ body з subtree:true. Він робить кожне видалення вузла дорогим (у браузера на кожен вузол
      створюється «тимчасовий» спостерігач), а сторінка при перемиканні пресета знищує й будує тисячі вузлів: перемикання тривало секунди.
@@ -4448,7 +4455,7 @@ render();
       if(!tog||inside||!document.startViewTransition||reduce.matches||!wide.matches) return;
       e.preventDefault(); e.stopImmediatePropagation();
       const root=document.documentElement; root.classList.add('vt-rail');
-      const vt=document.startViewTransition(()=>{ inside=true; try{ tog.click(); }finally{ inside=false; } });
+      const vt=document.startViewTransition(()=>{ inside=true; try{ tog.click(); window.__lpPlace&&window.__lpPlace(); }finally{ inside=false; } });
       vt.finished.finally(()=>root.classList.remove('vt-rail'));
     },true);
   })();
@@ -4556,6 +4563,71 @@ render();
     body.lp-docked{padding-bottom:160px}
   }
   @media(prefers-reduced-motion:reduce){#lp:not(.in-rail) #lpBar::before,#lp:not(.in-rail) #lpFill{transition:none}}`; document.head.appendChild(dock2);
+  const dock3=document.createElement('style'); dock3.textContent=`
+  /* ===== Нижня панель, редизайн (14.12.2026): канали як плитки з обкладинкою, прозоріше скло, виїзд знизу =====
+     Обкладинка того, що грає, тепер живе в плитці свого каналу (як у бічній панелі), тож окрему обкладинку біля назви
+     ховаємо. Скло легше: під панеллю видно сторінку, але розмито й насичено, щоб текст лишався читабельним. */
+  @media(min-width:601px){
+    #lp{--ac:var(--lime)}
+    #lp:has(.chip.on[data-ch="0"]){--ac:#ff4d6d}
+    #lp:has(.chip.on[data-ch="1"]){--ac:#3dff8f}
+    #lp:has(.chip.on[data-ch="2"]){--ac:#3da5ff}
+    body.lp-docked #lp:not(.in-rail){
+      background:linear-gradient(180deg,rgba(26,29,34,.34),rgba(10,12,15,.52));
+      -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(.92);backdrop-filter:blur(28px) saturate(1.9) brightness(.92);
+      border-top:1px solid rgba(255,255,255,.1);
+      box-shadow:0 -24px 60px -28px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
+      grid-template-columns:auto auto minmax(0,1fr) minmax(420px,580px) auto;gap:12px 26px;padding:0 28px 14px}
+    body.lp-docked #lp:not(.in-rail) .art{display:none}
+    body.lp-docked #lp:not(.in-rail) .info{height:56px;padding-left:16px;position:relative}
+    /* тонка риска кольору каналу, що звучить, замість дубля обкладинки */
+    body.lp-docked #lp:not(.in-rail) .info::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--ac);
+      box-shadow:0 0 12px color-mix(in srgb,var(--ac) 70%,transparent);transition:background .35s,box-shadow .35s}
+    body.lp-docked #lp:not(.in-rail) #lpTitle{font-size:15px;font-weight:700;letter-spacing:-.005em}
+    body.lp-docked #lp:not(.in-rail) #lpArtist{font-size:12.5px;margin-top:4px}
+    body.lp-docked #lp:not(.in-rail) .chips{height:auto;gap:10px;align-items:stretch}
+    body.lp-docked #lp:not(.in-rail) .chip{position:relative;height:58px;min-height:58px;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;
+      column-gap:11px;row-gap:3px;align-content:center;align-items:center;padding:0 12px 0 8px;border-radius:15px;overflow:hidden;
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:background .3s,border-color .3s,transform .15s}
+    body.lp-docked #lp:not(.in-rail) .chip:hover{background:rgba(255,255,255,.08)}
+    body.lp-docked #lp:not(.in-rail) .chip:active{transform:scale(.97)}
+    body.lp-docked #lp:not(.in-rail) .chip.on{background:color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+    body.lp-docked #lp:not(.in-rail) .chip i{display:none}
+    body.lp-docked #lp:not(.in-rail) .chip .th{grid-column:1;grid-row:1/3;width:42px;height:42px;border-radius:10px;background-color:#15181c;background-size:cover;background-position:center;
+      box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.9);filter:saturate(.7) brightness(.78);transition:filter .35s,box-shadow .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+    body.lp-docked #lp:not(.in-rail) .chip:hover .th{filter:saturate(.9) brightness(.92)}
+    body.lp-docked #lp:not(.in-rail) .chip.on .th{filter:none;box-shadow:0 0 0 2px var(--c),0 8px 18px -8px var(--c)}
+    /* порожній канал: замість обкладинки тьмяна точка кольору каналу */
+    body.lp-docked #lp:not(.in-rail) .chip .th[data-img=""]{background-image:radial-gradient(circle,color-mix(in srgb,var(--c) 75%,transparent) 0 3.5px,transparent 4.5px);filter:none}
+    body.lp-docked #lp:not(.in-rail) .chip b{grid-column:2;grid-row:1;align-self:end;font-size:10px;letter-spacing:.11em}
+    body.lp-docked #lp:not(.in-rail) .chip span{grid-column:2;grid-row:2;align-self:start;font-size:12.5px;font-weight:600}
+    body.lp-docked #lp:not(.in-rail) .chip .lv{left:61px;right:12px;bottom:6px;height:2px}
+    body.lp-docked #lp:not(.in-rail) .vol{border-left-color:rgba(255,255,255,.1)}
+    body.lp-docked #lp:not(.in-rail) #lpBar::before{background:rgba(255,255,255,.14)}
+  }
+  @media(min-width:601px) and (max-width:900px){
+    body.lp-docked #lp:not(.in-rail){grid-template-columns:auto minmax(0,1fr) auto}
+    body.lp-docked{padding-bottom:170px}
+  }
+  /* Згортання бічної панелі: плеєр більше не перелітає з колонки вниз. Плеєр у колонці їде разом із нею,
+     а нижня панель виїжджає знизу (і так само ховається вниз при розгортанні колонки). */
+  html.vt-rail #lp.in-rail{view-transition-name:none}
+  html.vt-rail #lp:not(.in-rail){view-transition-name:dock-player}
+  @keyframes vtDockIn{from{transform:translateY(105%)}}
+  @keyframes vtDockOut{to{transform:translateY(105%)}}
+  ::view-transition-new(dock-player){animation:vtDockIn .62s cubic-bezier(.16,1,.3,1) .1s both}
+  ::view-transition-old(dock-player){animation:vtDockOut .32s cubic-bezier(.5,0,.9,.4) both}
+  ::view-transition-group(dock-player){animation:none}
+  /* Перемикач «Лише скачані / Тривалість» більше не перелітає через усе вікно: у колонці він їде разом із нею,
+     а в шапці просто проявляється на своєму місці (і так само тане, коли колонку розгортають). */
+  html.vt-rail .rail .tools{view-transition-name:none}
+  html.vt-rail .top .tools{view-transition-name:top-tools}
+  @keyframes vtToolsIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+  @keyframes vtToolsOut{to{opacity:0;transform:translateY(-4px) scale(.98)}}
+  ::view-transition-group(top-tools){animation:none}
+  ::view-transition-new(top-tools){animation:vtToolsIn .4s cubic-bezier(.16,1,.3,1) .14s both}
+  ::view-transition-old(top-tools){animation:vtToolsOut .18s ease-out both}
+  @media(prefers-reduced-motion:reduce){body.lp-docked #lp:not(.in-rail) .chip,body.lp-docked #lp:not(.in-rail) .chip .th,body.lp-docked #lp:not(.in-rail) .info::before{transition:none}}`; document.head.appendChild(dock3);
   const tbCss=document.createElement('style'); tbCss.textContent=`
   /* ===== Тулбар: однакова форма кругів, меню програми, прибрані дублі ===== */
   #dlAll,#copyAll{display:none!important}
