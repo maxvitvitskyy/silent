@@ -564,7 +564,7 @@ body.dragging{cursor:grabbing!important}body.dragging *{cursor:grabbing!importan
 .inch{display:inline-flex;align-items:center;gap:6px;font:700 10px/1 var(--display);letter-spacing:.8px;color:var(--c)}
 .inch svg.i{width:14px;height:14px;stroke-width:1.9}
 .inch.none{color:var(--ink-subtle);font:500 12px/1 var(--body);letter-spacing:0}
-.inch.est{opacity:.62}
+.lexp{display:inline-flex;gap:8px;flex-wrap:wrap}
 .fg{padding:0 10px;margin-bottom:18px}
 
 /* toast */
@@ -1930,13 +1930,28 @@ function libList(){
   const {k,d}=S.sort;
   return list.sort((a,b)=>{let r;if(k==='y')r=(a.y??9999)-(b.y??9999);else if(k==='e')r=a.e-b.e;else if(k==='b')r=(a.bpm??9999)-(b.bpm??9999);else r=a.a.localeCompare(b.a,'uk')||a.t.localeCompare(b.t,'uk');return r*d});
 }
-function renderLibrary(){
+/* Канал кожного треку в пресеті «За енергією» — для колонки бібліотеки і для її експорту (PDF, текст). */
+function libChannels(){
   const sv=S.view,sp=S.preset;S.view='presets';S.preset='energy';const c=compute();S.view=sv;S.preset=sp;
   const where={};c.ids.forEach((l,i)=>l.forEach(id=>where[id]=i));
   /* Святкові треки пресет «За енергією» не бере, але канал за рівнем енергії в них теж є: 1–2 BLUE, 3 GREEN, 5 RED,
      4 — RED, якщо точна енергія не нижча за найнижчу в RED (так само ділить спільні треки allocate()). */
   const fOf={};T.forEach(t=>fOf[t.id]=t.f);const redMin=Math.min(...(c.ids[0]||[]).map(id=>fOf[id]).filter(v=>v!=null));
   const estCh=t=>t.e<=2?2:t.e===3?1:t.e===5?0:(t.f>=redMin?0:1);
+  return {c,where,estCh};
+}
+/* Рядки бібліотеки для експорту: те саме, що на екрані (фільтри, пошук, сортування) */
+function libExport(){
+  const {where,estCh}=libChannels(),list=libList();
+  return {total:T.length,rows:list.map(t=>{const w=where[t.id],x=w??estCh(t);return {id:t.id,a:t.a,t:t.t,y:t.y?String(t.y):'',g:t.gs.map(k=>GEN[k]).join(', '),e:t.e,en:EN[t.e],bpm:t.bpm,ch:CH[x].lbl,est:w==null}})};
+}
+function libText(){
+  const d=libExport(),date=new Date().toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'});
+  return ['SILENT · Бібліотека треків · '+date,`Показано ${d.rows.length} з ${d.total} треків`,'',
+    ...d.rows.map((r,n)=>`${n+1}. ${r.a} — ${r.t}`+[r.y,r.g,`${r.e} ${r.en}`,r.bpm?r.bpm+' BPM':'',r.ch+(r.est?' (святковий)':'')].filter(Boolean).map(x=>' · '+x).join(''))].join('\n');
+}
+function renderLibrary(){
+  const {c,where,estCh}=libChannels();
   const list=libList(),active=Object.values(S.lib).some(v=>Array.isArray(v)?v.length:v);
   const sb=(k,l)=>{const on=S.sort.k===k;return `<button data-sort="${k}" aria-sort="${on?(S.sort.d>0?'ascending':'descending'):'none'}" aria-label="Сортувати: ${l}${on?(S.sort.d>0?', зараз за зростанням':', зараз за спаданням'):''}">${l}${on?(S.sort.d>0?' ↑':' ↓'):''}</button>`};
   /* на телефоні заголовка таблиці немає, тож сортування — окремим списком */
@@ -1949,7 +1964,7 @@ function renderLibrary(){
     <div class="bar"><label class="search">${ic('search')}<span class="sr">Пошук у бібліотеці</span><input type="search" id="lq" placeholder="Виконавець або назва" value="${esc(S.lib.q)}"></label>
       <span class="hint tn">${list.length} з ${T.length}</span>${msort}<span class="grow"></span>
       ${active?`<button class="btn" id="clearLib">${ic('x')}<span class="t">Скинути фільтри</span></button>`:''}
-      <button class="btn lime" id="copyLib">${ic('copy')}<span class="t">Копіювати список</span></button></div>
+      <span class="lexp" role="group" aria-label="Експорт списку"><button class="btn" id="libPdf" title="Завантажити PDF зі списком, обкладинками й каналами">${ic('download')}<span class="t">PDF</span></button><button class="btn" id="libTxt" title="Завантажити текстовий файл">${ic('list')}<span class="t">Текст</span></button><button class="btn lime" id="copyLib" title="Скопіювати список у буфер обміну">${ic('copy')}<span class="t">Копіювати</span></button></span></div>
     <div class="lib"><div class="lh"><span>#</span><span aria-hidden="true"></span>${sb('a','Виконавець · назва')}${sb('y','Рік')}<span class="hm">Жанр</span>${sb('e','Енергія')}${sb('b','BPM')}<span>Канал за енергією</span></div>
     ${list.length?list.map((t,n)=>{const w=where[t.id];return `<div class="lr" data-id="${esc(t.id)}"${w==null?'':` data-ch="${w}"`}><span class="num tn lnum">${n+1}</span>
       <span class="cov lcov" style="${covStyle(t)}" aria-hidden="true"></span>
@@ -2239,7 +2254,9 @@ document.addEventListener('click',e=>{
     case 'reset':{const c=ctx(),n=realEdits(S.ov[c.key])+((S.ordN||{})[c.key]||0);delete S.ov[c.key];if(S.ord)delete S.ord[c.key];if(S.ordN)delete S.ordN[c.key];undoStack=undoStack.filter(h=>h.key!==c.key);render();toast(`Скинуто ${n} ${pl(n,'ручну зміну','ручні зміни','ручних змін')}`);break}
     case 'dlAll':{const c=compute();const txt='\uFEFF'+[0,1,2].filter(i=>c.enabled[i]).map(i=>chText(i)).join('\n\n');const a=document.createElement('a');const url=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='silent-playlists-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1000);toast('Файл з плейлистами завантажено');break}
     case 'copyAll':{const c=compute();copy([0,1,2].filter(i=>c.enabled[i]).map(i=>chText(i)).join('\n\n'),'Канали скопійовано');break}
-    case 'copyLib':copy(libList().map((t,n)=>`${n+1}. ${t.a} — ${t.t}`).join('\n'),'Список скопійовано');break;
+    case 'copyLib':copy(libText(),'Список скопійовано');break;
+    case 'libTxt':{const a=document.createElement('a');const url=URL.createObjectURL(new Blob(['\uFEFF'+libText()],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='SILENT-biblioteka-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Список збережено текстовим файлом');break}
+    case 'libPdf':if(window.__lpLibPdf)window.__lpLibPdf();else toast('PDF зараз недоступний, скористайтеся текстом');break;
     case 'clearLib':S.lib={q:'',lang:[],dec:[],gen:[],e:[],bpm:[],flag:[]};render();break;
     case 'toBuilder':{const p=getPreset(S.preset);loadFrom(p.id);if(S.ov[p.id])S.ov.builder=JSON.parse(JSON.stringify(S.ov[p.id]));go('builder');toast(`Правила «${p.name}» відкрито в конструкторі`);break}
     case 'undo':undo();break;
@@ -2600,7 +2617,7 @@ function endDrag(commit){
 
 const h0=location.hash.slice(1);if(['presets','library','builder'].includes(h0))S.view=h0;
 if(!allPresets().find(p=>p.id===S.preset))S.preset='energy';
-/*PG-BRIDGE*/window.__pg={S:()=>S,compute,render,save,undo:()=>undoStack,tlDur,getPreset,CH,cov:()=>(typeof COVER_FILES!=="undefined"?COVER_FILES:{})};
+/*PG-BRIDGE*/window.__pg={S:()=>S,compute,lib:libExport,render,save,undo:()=>undoStack,tlDur,getPreset,CH,cov:()=>(typeof COVER_FILES!=="undefined"?COVER_FILES:{})};
 render();
 })();
 </script>
@@ -3789,6 +3806,104 @@ render();
     downloadText(`SILENT-programa-vechora-${stamp()}.txt`,programText(d));
     toast('Програму збережено текстовим файлом (його можна завантажити назад кнопкою «Імпорт»)',6000);
   }
+  /* Збирання справжнього .pdf із JPEG-сторінок A4 (по одній картинці на сторінку). Спільне для програми вечора й бібліотеки. */
+  function jpegsToPdf(jpegs,pxW,pxH,title){
+    const enc=new TextEncoder(), chunks=[]; let len=0; const offs={};
+    const push=b=>{ const u=typeof b==='string'?enc.encode(b):b; chunks.push(u); len+=u.length; };
+    const PW=595.28, PH=841.89, N=jpegs.length;
+    const hex=[...title].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('').toUpperCase();
+    const begin=n=>{ offs[n]=len; push(`${n} 0 obj\n`); };
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    begin(1); push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    begin(2); push(`<< /Type /Pages /Count ${N} /Kids [${jpegs.map((_,i)=>`${4+3*i} 0 R`).join(' ')}] >>\nendobj\n`);
+    begin(3); push(`<< /Title <FEFF${hex}> /Creator (SILENT playlists) /Producer (SILENT playlists) >>\nendobj\n`);
+    jpegs.forEach((j,i)=>{
+      const p=4+3*i, c=p+1, im=p+2;
+      begin(p); push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${c} 0 R >>\nendobj\n`);
+      const cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+      begin(c); push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+      begin(im); push(`<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`); push(j); push('\nendstream\nendobj\n');
+    });
+    const xr=len, M3=3+3*N;
+    let x=`xref\n0 ${M3+1}\n0000000000 65535 f \n`;
+    for(let n=1;n<=M3;n++) x+=String(offs[n]).padStart(10,'0')+' 00000 n \n';
+    push(x+`trailer\n<< /Size ${M3+1} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xr}\n%%EOF`);
+    return new Blob(chunks,{type:'application/pdf'});
+  }
+  /* ===== PDF бібліотеки: те, що зараз видно в таблиці (фільтри, пошук, сортування), у стилі PDF програми вечора ===== */
+  async function exportLibraryPdf(){
+    const PG=window.__pg; if(!PG||!PG.lib) return;
+    const d=PG.lib(); if(!d.rows.length){ toast('Список порожній: приберіть частину фільтрів',4000); return; }
+    toast('Готую PDF…',30000);
+    try{
+      const W=794,H=1123,M=56,SC=2;
+      const CHC={RED:'#ff4d6d',GREEN:'#3dff8f',BLUE:'#3da5ff'};
+      const INK='#eef0f2', SOFT='#cfd3d8', MUTE='#9aa1aa', DIM='#6e757e', LIME='#d4ff3a', BG='#0b0b0f', LINE='rgba(255,255,255,.1)', LINE2='rgba(255,255,255,.06)';
+      await Promise.all(['800 20px Unbounded','700 18px Unbounded','500 12px Manrope','600 12px Manrope','700 12px Manrope'].map(f=>document.fonts.load(f,'Привіт Abc 0123')));
+      const FM=(w,px)=>`${w} ${px}px Manrope, "Helvetica Neue", Arial, sans-serif`;
+      const FU=(w,px)=>`${w} ${px}px Unbounded, "Arial Black", Arial, sans-serif`;
+      const cv=document.createElement('canvas'); cv.width=W*SC; cv.height=H*SC; const g=cv.getContext('2d');
+      const dateStr=new Date().toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'});
+      const hue=id=>{ let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0; return h%360; };
+      let COV={}; try{ COV=PG.cov()||{}; }catch(_){}
+      const imgs=new Map(), need=[...new Set(d.rows.map(r=>COV[r.id]).filter(Boolean))];
+      await Promise.all(need.map(f=>new Promise(res=>{ const im=new Image(); im.onload=()=>{ imgs.set(f,im); res(); }; im.onerror=()=>res(); im.src=new URL(f,location.href).href; })));
+      const rr=(x,y,w,h,r)=>{ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
+      const txt=(t,x,y,font,color,align='left',ls=0)=>{ g.font=font; g.fillStyle=color; g.textAlign=align; g.textBaseline='alphabetic'; if('letterSpacing' in g) g.letterSpacing=ls+'px'; g.fillText(t,x,y); if('letterSpacing' in g) g.letterSpacing='0px'; };
+      const fit=(t,maxW,font)=>{ g.font=font; if(g.measureText(t).width<=maxW) return t; while(t.length>1 && g.measureText(t+'…').width>maxW) t=t.slice(0,-1); return t.trimEnd()+'…'; };
+      const hline=(y,x1=M,x2=W-M,c=LINE)=>{ g.fillStyle=c; g.fillRect(x1,y,x2-x1,1); };
+      const cover=(x,y,sz,r,row)=>{
+        g.save(); rr(x,y,sz,sz,r); g.clip();
+        const im=COV[row.id]&&imgs.get(COV[row.id]);
+        if(im){ const s=Math.max(sz/im.naturalWidth,sz/im.naturalHeight), w=im.naturalWidth*s, h=im.naturalHeight*s; g.drawImage(im,x+(sz-w)/2,y+(sz-h)/2,w,h); }
+        else { const a=hue(row.id), gr=g.createLinearGradient(x,y,x+sz,y+sz); gr.addColorStop(0,`hsl(${a} 55% 38%)`); gr.addColorStop(1,`hsl(${(a+50)%360} 55% 26%)`); g.fillStyle=gr; g.fillRect(x,y,sz,sz); }
+        g.restore();
+      };
+      const logo=(x,y,px)=>{ txt('SILENT',x,y,FU(800,px),INK); g.font=FU(800,px); const w=g.measureText('SILENT').width; txt('.',x+w,y,FU(800,px),LIME); };
+      // колонки таблиці (x — ліва межа, крім правих)
+      const X={n:M+22, cov:M+32, tt:M+70, y:M+296, g:M+336, e:M+472, b:W-M-84, ch:W-M};
+      const FIRST=19, NEXT=24, pages=[];
+      for(let k=0,first=true;k<d.rows.length;first=false){ const cap=first?FIRST:NEXT; pages.push({from:k,to:Math.min(d.rows.length,k+cap),first}); k+=cap; }
+      const jpegs=[];
+      for(let pi=0;pi<pages.length;pi++){
+        const pg=pages[pi];
+        g.setTransform(SC,0,0,SC,0,0); g.fillStyle=BG; g.fillRect(0,0,W,H);
+        txt('SILENT · Silent Disco · silent.org.ua',M,H-34,FM(500,10),DIM); txt(`${pi+1} / ${pages.length}`,W-M,H-34,FM(600,10),DIM,'right');
+        let y;
+        if(pg.first){
+          logo(M,70,20); txt(dateStr,W-M,70,FM(500,12),MUTE,'right'); hline(92);
+          txt('БІБЛІОТЕКА',M,166,FU(800,44),INK,'left',-1); txt('ТРЕКІВ',M,218,FU(800,44),LIME,'left',-1);
+          txt(d.rows.length===d.total?`Усі ${d.total} треків`:`Показано ${d.rows.length} з ${d.total} треків`,M,254,FM(600,14),SOFT);
+          txt('Канал — пресет «За енергією»; для святкових треків — за рівнем енергії',M,276,FM(500,11.5),MUTE);
+          y=316;
+        } else { logo(M,60,13); txt('Бібліотека треків · продовження',M+84,60,FM(500,11),MUTE); hline(80); y=110; }
+        const hd=(t,x,al='left')=>txt(t,x,y,FM(700,9),DIM,al,1);
+        hd('№',X.n,'right'); hd('ТРЕК',X.tt); hd('РІК',X.y); hd('ЖАНР',X.g); hd('ЕНЕРГІЯ',X.e); hd('BPM',X.b,'right'); hd('КАНАЛ',X.ch,'right');
+        hline(y+10,M,W-M,LINE); y+=14;
+        for(let k=pg.from;k<pg.to;k++){
+          const r=d.rows[k];
+          txt(String(k+1),X.n,y+23,FM(600,10.5),DIM,'right');
+          cover(X.cov,y+5,28,6,r);
+          txt(fit(r.t,X.y-X.tt-12,FM(700,12)),X.tt,y+18,FM(700,12),INK);
+          txt(fit(r.a,X.y-X.tt-12,FM(500,10.5)),X.tt,y+32,FM(500,10.5),MUTE);
+          txt(r.y||'—',X.y,y+24,FM(500,11),SOFT);
+          txt(fit(r.g,X.e-X.g-10,FM(500,10.5)),X.g,y+24,FM(500,10.5),SOFT);
+          txt(`${r.e} · ${r.en}`,X.e,y+24,FM(600,11),INK);
+          txt(r.bpm?String(r.bpm):'·',X.b,y+24,FM(500,11),SOFT,'right');
+          txt(r.ch,X.ch,y+24,FU(800,10.5),CHC[r.ch]||LIME,'right',.6);
+          y+=38; hline(y,M,W-M,LINE2);
+        }
+        const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',0.92));
+        jpegs.push(new Uint8Array(await blob.arrayBuffer()));
+      }
+      const out=jpegsToPdf(jpegs,W*SC,H*SC,'SILENT · Бібліотека треків');
+      const url=URL.createObjectURL(out), a=document.createElement('a');
+      a.href=url; a.download=`SILENT-biblioteka-${stamp()}.pdf`; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),8000);
+      toast(`PDF збережено: ${jpegs.length} стор., ${(out.size/1048576).toFixed(1)} МБ`,6000);
+    }catch(e){ console.error(e); toast('Не вдалося створити PDF. Спробуйте текстовий файл',6000); }
+  }
+  window.__lpLibPdf=exportLibraryPdf;
   /* ===== PDF для клієнта: сторінки A4 малюються на canvas (шрифти бренду, обкладинки) і збираються в справжній .pdf без вікна друку ===== */
   async function exportProgramPdf(){
     const d=programData(); if(!d.chans.length){ toast('Нема увімкнених каналів для експорту',4000); return; }
@@ -3899,29 +4014,7 @@ render();
         const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
         jpegs.push(new Uint8Array(await blob.arrayBuffer()));
       }
-      // збирання PDF
-      const enc=new TextEncoder(), chunks=[]; let len=0; const offs={};
-      const push=b=>{ const u=typeof b==='string'?enc.encode(b):b; chunks.push(u); len+=u.length; };
-      const PW=595.28, PH=841.89, N=jpegs.length;
-      const title='SILENT · Програма вечора';
-      const hex=[...title].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('').toUpperCase();
-      const begin=n=>{ offs[n]=len; push(`${n} 0 obj\n`); };
-      push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
-      begin(1); push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-      begin(2); push(`<< /Type /Pages /Count ${N} /Kids [${jpegs.map((_,i)=>`${4+3*i} 0 R`).join(' ')}] >>\nendobj\n`);
-      begin(3); push(`<< /Title <FEFF${hex}> /Creator (SILENT playlists) /Producer (SILENT playlists) >>\nendobj\n`);
-      jpegs.forEach((j,i)=>{
-        const p=4+3*i, c=p+1, im=p+2;
-        begin(p); push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${c} 0 R >>\nendobj\n`);
-        const cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
-        begin(c); push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
-        begin(im); push(`<< /Type /XObject /Subtype /Image /Width ${W*SC} /Height ${H*SC} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`); push(j); push('\nendstream\nendobj\n');
-      });
-      const xr=len, M3=3+3*N;
-      let x=`xref\n0 ${M3+1}\n0000000000 65535 f \n`;
-      for(let n=1;n<=M3;n++) x+=String(offs[n]).padStart(10,'0')+' 00000 n \n';
-      push(x+`trailer\n<< /Size ${M3+1} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xr}\n%%EOF`);
-      const out=new Blob(chunks,{type:'application/pdf'});
+      const out=jpegsToPdf(jpegs,W*SC,H*SC,'SILENT · Програма вечора');
       const url=URL.createObjectURL(out), a=document.createElement('a');
       a.href=url; a.download=`SILENT-programa-vechora-${stamp()}.pdf`; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),8000);
