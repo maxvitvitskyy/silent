@@ -1018,6 +1018,12 @@ body.tl-mac .tlv-card:not(:hover):not(:focus-visible) .tlv-meta>em{display:none}
 /* Цифри треків зсунуті ближче до центру кнопки «плей» (центр кнопки ≈ 15px від правого краю картки). */
 .pitem .pdist{padding-right:14px}
 @media (hover:none){.pplay{opacity:1;pointer-events:auto;transform:scale(1)}}
+/* «Видалити» у власних пресетах стоїть ліворуч від «плей», а не під нею: обидві кнопки з'являються разом
+   при наведенні (на сенсорних екранах видно завжди), центри на одній висоті. */
+.pitem .pdel{right:52px;top:13px;opacity:0;pointer-events:none;transition:opacity .18s,color .15s,border-color .15s,background .15s}
+.pitem:hover .pdel,.pitem:focus-within .pdel{opacity:1;pointer-events:auto}
+.pitem:has(.pdel) .pname,.pitem:has(.pdel) .pch{padding-right:84px}
+@media (hover:none){.pitem .pdel{opacity:1;pointer-events:auto}}
 
 /* ===== Гамбургер і згортання бічної панелі, як у YouTube Music (01.12.2026) =====
    Гамбургер стоїть у шапці поруч із логотипом. Натискання плавно прибирає бічну панель, і таймлайн
