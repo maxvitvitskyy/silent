@@ -610,7 +610,7 @@ T = {
 'Шкільні свята': 'School events',
 'Події та збори коштів, які діти чекають. Без перевантаження звуком у спортзалі.':
   'Events and fundraisers children look forward to. Without overloading the gym with sound.',
-'Церковні та молодіжні табори': 'Church and youth camps',
+'Церковні й християнські табори': 'Church and Christian camps',
 'Ранкові зібрання, тихі години роздумів і вечірні дискотеки — на одному комплекті обладнання.':
   'Morning gatherings, quiet hours for reflection and evening discos — on one set of equipment.',
 'Той самий формат у чистому вигляді: три канали, навушники й танцпол, який не заважає нікому навколо.':
@@ -1173,7 +1173,7 @@ EXPERIENCE_URLS = {
     'Гра «Імпостер»': '/experiences/impostor/',
     'Танцювальні змагання': '/experiences/dance-competitions/',
     'Церковні служби та зібрання': '/experiences/church/',
-    'Церковні та молодіжні табори': '/experiences/camps/',
+    'Церковні й християнські табори': '/experiences/camps/',
     'Табори та молодіжні збори': '/experiences/youth-camps/',
 }
 
@@ -1211,7 +1211,7 @@ EXPERIENCE_CATEGORIES = [
                                         'Гра «Імпостер»',
                                         'Домашні вечірки']),
     ('kids',      'Для дітей',         ['Шкільні свята', 'Дні народження',
-                                        'Церковні та молодіжні табори',
+                                        'Церковні й християнські табори',
                                         'Кіно просто неба',
                                         'Дитячі свята',
                                         'Квести',
@@ -1224,7 +1224,7 @@ EXPERIENCE_CATEGORIES = [
                                         'Тренінги й навчання',
                                         'Майстеркласи']),
     ('faith',     'Церкви й табори',   ['Церковні служби та зібрання',
-                                        'Церковні та молодіжні табори']),
+                                        'Церковні й християнські табори']),
     ('culture',   'Культура',          ['Музеї та галереї', 'Екскурсії', 'Імерсивні театри',
                                         'Камерні концерти', 'Кіно просто неба', 'Презентація релізу',
                                         'Музичні коледжі',
@@ -1273,7 +1273,7 @@ EXPERIENCE_ORDER = [
     'Дитячі свята',
     'Фестивалі',
     'Церковні служби та зібрання',
-    'Церковні та молодіжні табори',
+    'Церковні й християнські табори',
     'Табори та молодіжні збори',
     'Конференції',
     'Йога та ecstatic dance',
@@ -1974,6 +1974,8 @@ T_CARDS = {
   "Parties and graduations where everyone chooses music to their taste and it stays quiet outside.",
 "Ранкові зустрічі, навчання, спільні активності й вечірня дискотека: один комплект навушників для різних форматів дня.":
   "Morning meetings, teaching, shared activities and an evening disco: one set of headphones for the different formats of the day.",
+"Вечір спільноти з погодженою музикою, ігри за кольорами каналів і тихий час для роздумів.":
+  "A community evening with approved music, games by channel colour and quiet time for reflection.",
 "Доповіді чи воркшопи для різних груп звучать у навушниках, тож сесії в одному просторі не заважають одна одній.":
   "Talks or workshops for different groups play in the headphones, so sessions in one space do not disturb each other.",
 "Голос спікера звучить у навушниках, тож його чути навіть просто неба й серед міського шуму.":

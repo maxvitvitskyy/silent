@@ -81,7 +81,7 @@ CARDS = {
  'wedding': ('Весілля в навушниках Silent Disco: танці для гостей усіх поколінь', 'A wedding in Silent Disco headphones: dancing for guests of every generation'),
  'students': ('Студентська вечірка в навушниках Silent Disco', 'A student party in Silent Disco headphones'),
  'festival': ('Фестиваль із тихою сценою в навушниках Silent Disco', 'A festival with a silent stage in Silent Disco headphones'),
- 'churchcamp': ('Церковний і молодіжний табір із музикою в навушниках Silent Disco', 'A church and youth camp with music in Silent Disco headphones'),
+ 'churchcamp': ('Християнський табір із музикою в навушниках Silent Disco', 'A Christian camp with music in Silent Disco headphones'),
  'conference': ('Конференція з тихим нетворкінгом у навушниках Silent Disco', 'A conference with quiet networking in Silent Disco headphones'),
  'community': ('Громадський простір з музикою в навушниках Silent Disco', 'A public space with music in Silent Disco headphones'),
  'hen': ('Дівич-вечір у навушниках Silent Disco', 'A hen party in Silent Disco headphones'),
