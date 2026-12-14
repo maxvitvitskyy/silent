@@ -7345,6 +7345,27 @@
     .f-contact .f-socials { margin-top: 42px; }
   }
 
+  /* ---------- Пряма лінія на планшеті (761–1050px) ----------
+     Раніше між телефонною панеллю (≤760) і десктопною колонкою (≥1051) пряма
+     лінія ховалась зовсім: на планшеті в підвалі не було ні телефону, ні пошти,
+     ні Telegram, лише іконки соцмереж. Тепер це один рядок контактів по центру
+     під іконками (переноситься, якщо не влазить), у тих самих кольорах, що й
+     десктоп. min-height 44px — зона дотику. Правило `li + li` з телефонної
+     версії тут не діє, але про всяк випадок рамку знімаємо явно. */
+  @media (min-width: 761px) and (max-width: 1050px){
+    .f-col .f-direct {
+      display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center;
+      gap: 12px 32px; list-style: none; margin: 26px 0 0; padding: 0;
+    }
+    .f-col .f-direct li + li { border-top: 0; }
+    .f-col .f-direct a, .f-direct .f-loc {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.01em; color: rgba(255,255,255,0.86);
+    }
+    .f-col .f-direct svg, .f-direct .f-loc svg { flex: none; width: 22px; height: 22px; color: rgba(198,255,0,0.72); }
+    .f-col .f-direct a:hover { color: #fff; }
+  }
+
   /* Посилання в тексті «Не знайшли відповідь?» (пошта й Telegram): лайм без
      підкреслення — так видно, що це клікабельне, але текст не обростає лініями.
      Наведення трохи світліше й додає тонке світіння. */
