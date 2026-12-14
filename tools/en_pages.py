@@ -7,6 +7,11 @@ T_PAGE_ALL = {
     'Silent Disco for corporate events in Kyiv, Ukraine | SILENT',
   'Корпоратив без суперечок про музику: 3 канали в навушниках, кожен слухає своє. Привеземо, налаштуємо, проведемо в Києві та по Україні. Розрахуйте вартість.':
     'Silent Disco for corporate events in Kyiv and Ukraine. Three music channels, wireless headphones and turnkey organisation. Calculate the cost of your event.',
+  # Нові UA title/description сторінки Silent Disco (14.12.2026, SEO під запит «silent disco»): EN лишається попереднім.
+  'Silent Disco у Києві: тиха дискотека під ключ | SILENT':
+    'Silent Disco in Kyiv and Ukraine: full-service | SILENT',
+  'Замовте Silent Disco в Києві та по Україні: LED-навушники, 3 музичні канали, доставка, налаштування й супровід. Порахуйте вартість онлайн.':
+    'Silent Disco in Kyiv and across Ukraine: wireless headphones with three channels, delivery and setup included. Everyone listens to their own.',
   'Тиха дискотека у Києві — замовити Silent Disco | SILENT':
     'Silent Disco in Kyiv and Ukraine: full-service | SILENT',
   'Замовте тиху дискотеку в Києві та по Україні: LED-навушники, 3 музичні канали, доставка й налаштування. Кожен слухає свій трек, ззовні тиша.':
