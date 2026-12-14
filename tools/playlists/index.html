@@ -558,6 +558,41 @@ body.dragging{cursor:grabbing!important}body.dragging *{cursor:grabbing!importan
 .msort select{appearance:none;-webkit-appearance:none;height:36px;padding:0 34px 0 14px;border-radius:var(--r-pill);border:1px solid var(--divider);background:rgba(255,255,255,.04);color:var(--ink);font:600 13px/1 var(--body);cursor:pointer}
 .msort svg.i{position:absolute;right:12px;width:14px;height:14px;pointer-events:none;color:var(--ink-muted);transform:rotate(90deg)}
 @media (max-width:720px){.msort{display:inline-flex}}
+/* Перемикач «Таблиця / Картки» і бібліотека картками */
+.lview{display:inline-flex;padding:3px;border-radius:var(--r-pill);border:1px solid var(--divider);background:rgba(255,255,255,.03)}
+.lview button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-muted);font:600 12.5px/1 var(--body);cursor:pointer;transition:background .2s,color .2s}
+.lview button:hover{color:var(--ink)}
+.lview button[aria-pressed=true]{background:rgba(255,255,255,.09);color:var(--ink)}
+.lview svg.i{width:14px;height:14px}
+.main:has(.lgrid) .msort{display:inline-flex}
+.lib{position:relative}
+.lr-ghost{position:absolute!important;z-index:0;pointer-events:none;margin:0}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 18px;padding:18px}
+.lgrid .empty{grid-column:1/-1}
+.lgrid .lcard{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;background:none;min-width:0}
+.lgrid .lcard:hover{background:none}
+.lgrid .lcard:focus-visible{outline-offset:4px;border-radius:14px}
+.lgrid .lcov{width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 24px -16px rgba(0,0,0,.9);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.lgrid .lcard:hover .lcov{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 30px -16px rgba(0,0,0,.95)}
+.lgrid .lcov.lp-can::after{left:auto;top:auto;right:10px;bottom:10px;width:40px;height:40px;margin:0;background-size:17px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -6px rgba(0,0,0,.8);transform:translateY(4px);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.lgrid .lcard:hover .lcov.lp-can::after,.lgrid .lcov.lp-now::after{opacity:1;transform:none}
+/* Трек, що грає: не рамка навколо всієї картки, а кільце каналу навколо обкладинки з відступом.
+   Канал, який зараз слухаєте, ще й світиться своїм кольором; інші канали, що грають, — тихіше кільце. */
+.lgrid .lcard.lp-ch{box-shadow:none!important;border-radius:0}
+.lgrid .lcard.lp-ch .lcov{outline:2px solid color-mix(in srgb,var(--hc) 45%,transparent);outline-offset:3px}
+.lgrid .lcard.lp-ch-act .lcov{outline-color:var(--hc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 16px 34px -14px color-mix(in srgb,var(--hc) 75%,transparent)!important}
+.lgrid .lcard.lp-ch .tt .t{color:color-mix(in srgb,var(--hc) 30%,var(--ink))}
+.lgrid .inch{position:absolute;left:8px;top:8px;z-index:2;padding:6px 8px;border-radius:var(--r-pill);background:rgba(10,11,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+.lgrid .inch svg.i{width:12px;height:12px}
+.lgrid .tt{margin-top:10px}
+.lgrid .tt .t{font-weight:700;font-size:13.5px}
+.lgrid .tt .a{margin-top:2px;color:var(--ink-muted);font-size:12.5px}
+.lgrid .lmeta{display:flex;align-items:center;gap:6px;white-space:nowrap;margin-top:6px;color:var(--ink-subtle);font-size:11.5px}
+.lgrid .lmeta .grow{flex:1}
+@media (max-width:720px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;padding:12px}.lgrid .lmeta .enw{font-size:0;gap:0}.lview .t{display:none}.lview button{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.lgrid .lcov{transition:none}}
 .lr:hover{background:linear-gradient(90deg,rgba(198,255,0,.06),transparent 80%)}
 .cell{font-size:12.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dots{display:flex;gap:4px}
@@ -1266,7 +1301,7 @@ const RULE_DEF=()=>({lang:'all',e:[],bpm:[],dec:[],gen:[],flag:[],src:[],ids:[]}
 const fixRule=r=>{const o=Object.assign(RULE_DEF(),r||{});o.bpm=bpmFix(o.bpm);return o};
 (S.b&&S.b.ch||[]).forEach(c=>{c.r=fixRule(c.r)});
 (S.mine||[]).forEach(pr=>(pr.ch||[]).forEach(c=>{c.r=fixRule(c.r)}));
-const save=()=>store.set('state',{loop:S.loop,tlv:S.tlv,tlzv:S.tlzv,curve:S.curve,chSeed:S.chSeed,onlyDl:S.onlyDl,ord:S.ord,ordN:S.ordN,howDone:S.howDone,view:S.view,preset:S.preset,seed:S.seed,ov:S.ov,hours:S.hours,b:S.b,mine:S.mine});
+const save=()=>store.set('state',{loop:S.loop,tlv:S.tlv,tlzv:S.tlzv,curve:S.curve,chSeed:S.chSeed,onlyDl:S.onlyDl,ord:S.ord,ordN:S.ordN,howDone:S.howDone,view:S.view,libView:S.libView,preset:S.preset,seed:S.seed,ov:S.ov,hours:S.hours,b:S.b,mine:S.mine});
 let undoStack=[];
 S.sel=new Set();S.focus=null;
 const pool=()=>S.onlyDl?T.filter(t=>t.dl):T;
@@ -1681,6 +1716,35 @@ function flipRender(fn,land){
     });
   });
 }
+/* Бібліотека: при зміні фільтрів, пошуку чи сортування рядки й картки не перестрибують, а плавно
+   переїжджають на нові місця (FLIP, як плитки таймлайну). Нові з'являються по черзі, зниклі тануть на своєму місці.
+   Анімуємо лише видимі в контейнері: решту (до 408) не видно, а заміри всіх — один прохід розмітки. */
+function libRender(){
+  const box=S.view==='library'&&document.querySelector('.lib');
+  if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches) return render();
+  const vis=(r,c)=>r.bottom>Math.max(c.top,0)-40&&r.top<Math.min(c.bottom,innerHeight)+40;
+  const c0=box.getBoundingClientRect(),snap=new Map();
+  box.querySelectorAll('.lr[data-id]').forEach(el=>{const r=el.getBoundingClientRect();if(vis(r,c0))snap.set(el.dataset.id,{r,el})});
+  const st=box.scrollTop;
+  render();
+  const nb=document.querySelector('.lib');if(!nb)return;
+  nb.scrollTop=Math.min(st,nb.scrollHeight);
+  const c1=nb.getBoundingClientRect(),els=[...nb.querySelectorAll('.lr[data-id]')],rects=els.map(e=>e.getBoundingClientRect()),now=new Set();
+  const EASE='cubic-bezier(.22,.9,.25,1)';let n=0;
+  els.forEach((el,i)=>{const b=rects[i],id=el.dataset.id;now.add(id);if(!vis(b,c1))return;
+    const a=snap.get(id);
+    if(a){const dx=a.r.left-b.left,dy=a.r.top-b.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
+      el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:540,easing:EASE});}
+    else el.animate([{opacity:0,transform:'translateY(14px) scale(.96)'},{opacity:1,transform:'none'}],{duration:460,delay:180+Math.min(n++,18)*22,easing:EASE,fill:'backwards'});
+  });
+  /* зниклі: копія на старому місці всередині контейнера, тане й трохи зменшується */
+  snap.forEach((v,id)=>{if(now.has(id))return;
+    const g=v.el.cloneNode(true);g.removeAttribute('data-id');g.removeAttribute('data-ch');g.classList.add('lr-ghost');g.setAttribute('aria-hidden','true');
+    Object.assign(g.style,{left:(v.r.left-c1.left+nb.scrollLeft)+'px',top:(v.r.top-c1.top+nb.scrollTop)+'px',width:v.r.width+'px',height:v.r.height+'px'});
+    nb.appendChild(g);
+    g.animate([{opacity:.9,transform:'none'},{opacity:0,transform:'scale(.92)'}],{duration:200,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).onfinish=()=>g.remove();
+  });
+}
 let tlC=null,tlRaf=0,tlEntered=false;
 /* Порожній канал на таймлайні: замість пустої доріжки — пояснення, чому тут нічого немає і що зробити.
    Для каналу з позначкою (Різдвяне, Сімейне, Співають усі) підказуємо саме її. */
@@ -1956,28 +2020,38 @@ function libText(){
   return ['SILENT · Бібліотека треків · '+date,`Показано ${d.rows.length} з ${d.total} треків`,'',
     ...d.rows.map((r,n)=>`${n+1}. ${r.a} — ${r.t}`+[r.y,r.g,`${r.e} ${r.en}`,r.bpm?r.bpm+' BPM':'',r.ch+(r.est?' (святковий)':'')].filter(Boolean).map(x=>' · '+x).join(''))].join('\n');
 }
+/* Бібліотека картками: обкладинка на всю ширину картки, канал за енергією — мітка на обкладинці. */
+function libGridHTML(list,where,estCh){
+  if(!list.length) return '<div class="lib lgrid"><div class="empty"><b>Нічого не знайдено</b>Приберіть частину фільтрів або змініть пошук.</div></div>';
+  return `<div class="lib lgrid">${list.map(t=>{const w=where[t.id],x=w??estCh(t);
+    return `<div class="lr lcard" data-id="${esc(t.id)}"${w==null?'':` data-ch="${w}"`}>
+      <span class="cov lcov" style="${covStyle(t)}" aria-hidden="true"></span>
+      ${x==null?'':`<span class="inch" style="--c:${CH[x].c}"${w==null?' title="Святковий трек: у пресеті «За енергією» не грає, тут канал за його рівнем енергії"':''}>${ic('hp')}${CH[x].lbl}</span>`}
+      <div class="tt"><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}${t.remix?'<span class="flag">версія?</span>':''}</div></div>
+      <div class="lmeta tn">${[yr(t),t.bpm?t.bpm+' BPM':''].filter(Boolean).join(' · ')}<span class="grow"></span>${enW(t.e)}</div></div>`}).join('')}</div>`;
+}
 function renderLibrary(){
   const {c,where,estCh}=libChannels();
-  const list=libList(),active=Object.values(S.lib).some(v=>Array.isArray(v)?v.length:v);
+  const list=libList(),active=Object.values(S.lib).some(v=>Array.isArray(v)?v.length:v),grid=S.libView==='grid';
   const sb=(k,l)=>{const on=S.sort.k===k;return `<button data-sort="${k}" aria-sort="${on?(S.sort.d>0?'ascending':'descending'):'none'}" aria-label="Сортувати: ${l}${on?(S.sort.d>0?', зараз за зростанням':', зараз за спаданням'):''}">${l}${on?(S.sort.d>0?' ↑':' ↓'):''}</button>`};
   /* на телефоні заголовка таблиці немає, тож сортування — окремим списком */
   const SORTS=[['a',1,'Виконавець А–Я'],['a',-1,'Виконавець Я–А'],['y',-1,'Рік: новіші'],['y',1,'Рік: старіші'],['e',-1,'Енергія: вища'],['e',1,'Енергія: нижча'],['b',-1,'BPM: швидші'],['b',1,'BPM: повільніші']];
   const msort=`<label class="msort"><span class="sr">Сортування</span>${ic('chev')}<select id="lsort">${SORTS.map(([k,d,l])=>`<option value="${k}${d}"${S.sort.k===k&&S.sort.d===d?' selected':''}>${l}</option>`).join('')}</select></label>`;
   document.getElementById('main').innerHTML=`
-    <div class="head"><span class="ptile">${ic('lib')}</span><div class="htxt"><h2>Бібліотека</h2><p>Усі ${T.length} треків з тегами. Остання колонка показує, на якому каналі трек грає в пресеті «${esc(c.name)}».</p></div></div>
+    <div class="head"><span class="ptile">${ic('lib')}</span><div class="htxt"><h2>Бібліотека</h2><p>${T.length} треків з тегами й каналом у пресеті «${esc(c.name)}».</p></div></div>
     ${USING_FALLBACK?fallbackBanner():''}${dataBar()}
     <details class="mfilters" id="mfilters" ${S.mfOpen?'open':''}><summary>${ic('chev')}<span>Фільтри й добірки</span>${(()=>{const n=['lang','dec','gen','e','flag'].reduce((a,k)=>a+S.lib[k].length,0)+(S.lib.bpm.length?1:0);return n?`<b class="cnt">${n}</b>`:''})()}</summary><div class="in">${libFiltersHTML()}</div></details>
     <div class="bar"><label class="search">${ic('search')}<span class="sr">Пошук у бібліотеці</span><input type="search" id="lq" placeholder="Виконавець або назва" value="${esc(S.lib.q)}"></label>
-      <span class="hint tn">${list.length} з ${T.length}</span>${msort}<span class="grow"></span>
+      <span class="lview" role="group" aria-label="Вигляд бібліотеки"><button data-lview="table" aria-pressed="${grid?'false':'true'}" title="Таблицею">${ic('list')}<span class="t">Таблиця</span></button><button data-lview="grid" aria-pressed="${grid?'true':'false'}" title="Картками з обкладинками">${ic('grid')}<span class="t">Картки</span></button></span>${msort}<span class="grow"></span>
       ${active?`<button class="btn" id="clearLib">${ic('x')}<span class="t">Скинути фільтри</span></button>`:''}
       <span class="lexp" role="group" aria-label="Експорт списку"><button class="btn" id="libPdf" title="Завантажити PDF зі списком, обкладинками й каналами">${ic('download')}<span class="t">PDF</span></button><button class="btn" id="libTxt" title="Завантажити текстовий файл">${ic('list')}<span class="t">Текст</span></button><button class="btn lime" id="copyLib" title="Скопіювати список у буфер обміну">${ic('copy')}<span class="t">Копіювати</span></button></span></div>
-    <div class="lib"><div class="lh"><span>#</span><span aria-hidden="true"></span>${sb('a','Виконавець · назва')}${sb('y','Рік')}<span class="hm">Жанр</span>${sb('e','Енергія')}${sb('b','BPM')}<span>Канал за енергією</span></div>
+    ${grid?libGridHTML(list,where,estCh):`<div class="lib"><div class="lh"><span>#</span><span aria-hidden="true"></span>${sb('a','Виконавець · назва')}${sb('y','Рік')}<span class="hm">Жанр</span>${sb('e','Енергія')}${sb('b','BPM')}<span>Канал за енергією</span></div>
     ${list.length?list.map((t,n)=>{const w=where[t.id];return `<div class="lr" data-id="${esc(t.id)}"${w==null?'':` data-ch="${w}"`}><span class="num tn lnum">${n+1}</span>
       <span class="cov lcov" style="${covStyle(t)}" aria-hidden="true"></span>
       <div class="tt"><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}${t.remix?'<span class="flag">версія?</span>':''}</div></div>
       <span class="cell tn">${yr(t)}</span><span class="cell hm">${t.gs.map(x=>GEN[x]).join(', ')}</span><span class="hm">${enW(t.e)}</span><span class="cell tn hm" title="${t.bpm?t.bpm+' ударів на хвилину':'темп не визначено'}">${t.bpm??'·'}</span>
       ${(()=>{const x=w??estCh(t);return x==null?'<span class="inch none">поза</span>':`<span class="inch${w==null?' est':''}" style="--c:${CH[x].c}"${w==null?' title="Святковий трек: у пресеті «За енергією» не грає, тут канал за його рівнем енергії"':''}>${ic('hp')}${CH[x].lbl}</span>`})()}</div>`}).join('')
-      :'<div class="empty"><b>Нічого не знайдено</b>Приберіть частину фільтрів або змініть пошук.</div>'}</div>`;
+      :'<div class="empty"><b>Нічого не знайдено</b>Приберіть частину фільтрів або змініть пошук.</div>'}</div>`}`;
   renderRail(c);
 }
 
@@ -2235,10 +2309,12 @@ document.addEventListener('click',e=>{
   if(d.tog){const ch=S.b.ch[+d.tog];ch.on=!ch.on;delete S.ov.builder;render();return}
   if(d.rk){const r=S.b.ch[+d.ri].r,k=d.rk;let v=d.v;if(k==='e')v=+v;
     if(k==='lang')r.lang=v;else{const a=r[k],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1)}delete S.ov.builder;render();return}
-  if(d.lk==='lang'){S.lib.lang=d.v==='all'?[]:[d.v];render();return}
-  if(d.lk){const k=d.lk;let v=d.v;if(k==='e')v=+v;const a=S.lib[k],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1);render();return}
-  if(d.pool!=null){const q=S.lib.q;S.lib=Object.assign({q,lang:[],dec:[],gen:[],e:[],bpm:[],flag:[]},JSON.parse(JSON.stringify(POOLS[+d.pool][1])));render();return}
-  if(d.sort){const k=d.sort;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='a'?1:-1};render();return}
+  if(d.lk==='lang'){S.lib.lang=d.v==='all'?[]:[d.v];libRender();return}
+  if(d.lk){const k=d.lk;let v=d.v;if(k==='e')v=+v;const a=S.lib[k],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1);libRender();return}
+  if(d.pool!=null){const q=S.lib.q;S.lib=Object.assign({q,lang:[],dec:[],gen:[],e:[],bpm:[],flag:[]},JSON.parse(JSON.stringify(POOLS[+d.pool][1])));libRender();return}
+  if(d.lview){if(S.libView!==d.lview){S.libView=d.lview;render();
+    const L=document.querySelector('.lib');if(L&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.22,.9,.25,1)'})}return}
+  if(d.sort){const k=d.sort;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='a'?1:-1};libRender();return}
   if(d.tlz){S.tlz=+d.tlz;save();render();return}
   switch(t.id){
     case 'railTog':{ railCollapsed=!railCollapsed; store.set('railCollapsed',railCollapsed); t.setAttribute('aria-expanded',String(!railCollapsed)); renderRail(compute()); break }
@@ -2263,7 +2339,7 @@ document.addEventListener('click',e=>{
     case 'copyLib':copy(libText(),'Список скопійовано');break;
     case 'libTxt':{const a=document.createElement('a');const url=URL.createObjectURL(new Blob(['\uFEFF'+libText()],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='SILENT-biblioteka-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Список збережено текстовим файлом');break}
     case 'libPdf':if(window.__lpLibPdf)window.__lpLibPdf();else toast('PDF зараз недоступний, скористайтеся текстом');break;
-    case 'clearLib':S.lib={q:'',lang:[],dec:[],gen:[],e:[],bpm:[],flag:[]};render();break;
+    case 'clearLib':S.lib={q:'',lang:[],dec:[],gen:[],e:[],bpm:[],flag:[]};libRender();break;
     case 'toBuilder':{const p=getPreset(S.preset);loadFrom(p.id);if(S.ov[p.id])S.ov.builder=JSON.parse(JSON.stringify(S.ov[p.id]));go('builder');toast(`Правила «${p.name}» відкрито в конструкторі`);break}
     case 'undo':undo();break;
     case 'onlyDl':S.onlyDl=!S.onlyDl;undoStack=[];fresh();setStat();render();toast(S.onlyDl?`Лише скачані: ${T.filter(t=>t.dl).length} з ${T.length} треків`:'Усі треки бібліотеки');break;
@@ -2310,18 +2386,18 @@ function bpmApply(el,final){
   const val=bpmFix([a,b]),key=box.dataset.bpmr;box.classList.toggle('is-off',!val.length);
   if(key==='lib')S.lib.bpm=val;else{S.b.ch[+key].r.bpm=val;delete S.ov.builder}
   const sum=document.querySelector(`[data-bpmsum="${key}"]`);if(sum){sum.textContent=bpmTxt(val);sum.classList.toggle('on',!!val.length)}
-  if(final)render();return true}
+  if(final)(key==='lib'?libRender:render)();return true}
 document.addEventListener('input',e=>{const el=e.target;
   if(el.dataset&&el.dataset.bpmi){bpmApply(el,false);return}
   /* стан оновлюємо одразу, а сторінку перемальовуємо, коли людина на мить зупинилась: render() перебудовує ~10 тис. вузлів */
   if(el.id==='bq'){S.bq=el.value;typeRender('#bq')}
-  else if(el.id==='lq'){S.lib.q=el.value;typeRender('#lq')}
+  else if(el.id==='lq'){S.lib.q=el.value;clearTimeout(typeT);typeT=setTimeout(()=>keepFocus('#lq',libRender),140)}
   else if(el.dataset.name!=null){S.b.ch[+el.dataset.name].n=el.value;typeRender(`[data-name="${el.dataset.name}"]`)}});
 document.addEventListener('change',e=>{const el=e.target;
   if(el.dataset&&el.dataset.bpmi){bpmApply(el,true);return}
   if(el.id==='mpreset'){S.preset=el.value;fresh();render()}
   if(el.id==='mfrom'){loadFrom(el.value);fresh();render()}
-  if(el.id==='lsort'){const m=/^([a-z])(-?1)$/.exec(el.value);if(m){S.sort={k:m[1],d:+m[2]};render()}}});
+  if(el.id==='lsort'){const m=/^([a-z])(-?1)$/.exec(el.value);if(m){S.sort={k:m[1],d:+m[2]};libRender()}}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.id==='reserve')S.resOpen=d.open;else if(d.id==='notes')S.notesOpen=d.open;else if(d.id==='mfilters')S.mfOpen=d.open;else if(d.dataset&&d.dataset.more!=null){S.moreOpen=S.moreOpen||{};S.moreOpen[d.dataset.more]=d.open}},true);
 function chText(i){const c=compute();return `${CH[i].lbl} · ${c.meta[i].n} (${c.ids[i].length})\n`+c.ids[i].map((id,n)=>`${n+1}. ${BY[id].a} — ${BY[id].t}`).join('\n')}
 async function copy(txt,msg){
