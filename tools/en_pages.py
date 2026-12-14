@@ -9179,3 +9179,17 @@ _WS2 = {
 for _k, _v in list(_WS2.items()):
     if _k in T_PAGE_ALL: continue
     T_PAGE_ALL[_k] = _v
+
+# Дні народження: нові фото (14.12.2026) ----------
+_BD3 = {
+ "Дівчина танцює на дні народження в лофті в навушниках Silent Disco, що світяться синім": "A young woman dancing at a birthday party in a loft, wearing Silent Disco headphones that glow blue",
+ "Дві подруги з коктейлями сміються на дні народження в навушниках Silent Disco": "Two friends with cocktails laughing at a birthday party in Silent Disco headphones",
+ "Пара танцює на дні народження в червоному світлі, обидва в навушниках Silent Disco": "A couple dancing at a birthday party in red light, both in Silent Disco headphones",
+ "Пара усміхається одне одному на дні народження в навушниках Silent Disco, що світяться": "A couple smiling at each other at a birthday party in glowing Silent Disco headphones",
+ "П’ятеро друзів сміються разом на дні народження в навушниках Silent Disco різних кольорів": "Five friends laughing together at a birthday party in Silent Disco headphones of different colors",
+ "Друзі піднімають келихи за святковим столом із тортом під гірляндами на дні народження": "Friends raising glasses at a festive table with a cake under string lights at a birthday party",
+ "Гості танцюють у лофті на дні народження в навушниках Silent Disco, що світяться різними кольорами": "Guests dancing in a loft at a birthday party in Silent Disco headphones glowing different colors",
+}
+for _k, _v in _BD3.items():
+    if _k in T_PAGE_ALL: continue
+    T_PAGE_ALL[_k] = _v
