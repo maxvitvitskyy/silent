@@ -80,9 +80,25 @@ for tid, (a, t) in ids.items():
 for k, src_path in extra_map.items():
     if k in mapping or k not in {key(a, t) for a, t in ids.values()}:
         continue
-    fn = hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '.jpg'
-    (OUT / fn).write_bytes((SRC / src_path).read_bytes())
+    # ручні обкладинки бувають 1000×1000 (iTunes): зменшуємо до SIZE, як і вшиті.
+    # Суфікс -s у назві: колишні повнорозмірні файли мали ім'я без нього, а заміна файлу під тим самим
+    # іменем до відвідувача не доїде (довгий кеш GitHub Pages), тож новий розмір = нове ім'я.
+    fn = hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '-s.jpg'
+    dst = OUT / fn
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(SRC / src_path), '-frames:v', '1',
+                        '-vf', f'crop=min(iw\\,ih):min(iw\\,ih),scale={SIZE}:{SIZE}', '-q:v', '4', str(dst)],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not dst.exists() or dst.stat().st_size == 0:
+        dst.write_bytes((SRC / src_path).read_bytes())
     mapping[k] = 'covers/' + fn
+# файли, на які мапа більше не посилається, переносимо в архів (не видаляємо)
+used = {v.split('/', 1)[1] for v in mapping.values()}
+arch = SRC / '_processing' / 'covers_unused'
+for f in OUT.glob('*.jpg'):
+    if f.name not in used:
+        arch.mkdir(parents=True, exist_ok=True)
+        f.replace(arch / f.name)
+        print('у архів:', f.name)
 (HERE / 'covers' / 'map.json').write_text(json.dumps(mapping, ensure_ascii=False, indent=1), encoding='utf-8')
 print('рядків з ключем:', len(ids))
 print('з обкладинкою:', len(mapping))

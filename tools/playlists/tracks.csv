@@ -266,7 +266,6 @@ Ariana Grande,Santa Tell Me,,4 · Танцпол,,,,,TRUE,RED,FALSE,FALSE,TRUE,,
 Kelly Clarkson,Underneath the Tree,,4 · Танцпол,,,,,TRUE,RED,FALSE,FALSE,TRUE,,03:49,"4,0",160,Підтверджено: Deezer і аудіо збіглися
 Shakin' Stevens,Merry Christmas Everyone,,4 · Танцпол,,,,,TRUE,RED,FALSE,FALSE,TRUE,,03:40,"4,0",102,Підтверджено: Deezer і аудіо збіглися
 Slade,Merry Xmas Everybody,,4 · Танцпол,,,,,TRUE,RED,FALSE,FALSE,TRUE,,03:43,"4,0",129,Підтверджено: songbpm (130)
-Wizzard,I Wish It Could Be Christmas Everyday,1973,4 · Танцпол,INT,Holiday,,,TRUE,RED,FALSE,FALSE,TRUE,,04:49,"4,0",140,"Підтверджено: Deezer (140, аудіо 136)"
 Chuck Berry,Run Rudolph Run,1958,4 · Танцпол,INT,Rock,,,TRUE,RED,FALSE,FALSE,TRUE,,02:44,"4,0",152,Підтверджено: Deezer і аудіо збіглися
 The Jackson 5,Santa Claus Is Coming to Town,1970,4 · Танцпол,INT,Holiday,,,TRUE,RED,FALSE,FALSE,TRUE,,02:24,"4,0",147,Підтверджено: Deezer і аудіо збіглися
 The Ronettes,Sleigh Ride,1963,4 · Танцпол,INT,Holiday,,,TRUE,RED,FALSE,FALSE,TRUE,,03:01,"4,0",91,Підтверджено: Deezer і аудіо збіглися
@@ -317,40 +316,27 @@ Beyoncé,Single Ladies,2008,5 · Пік,INT,Pop,,,FALSE,RED,FALSE,FALSE,TRUE,,03
 Rihanna,Don't Stop the Music,2007,5 · Пік,INT,Soul / R&B,,,FALSE,RED,FALSE,FALSE,TRUE,,04:27,"5,0",123,Підтверджено: Deezer (пошук за назвою)
 Owl City & Carly Rae Jepsen,Good Time,2012,4 · Танцпол,INT,Pop,,,FALSE,RED,FALSE,FALSE,TRUE,,03:25,"4,0",126,Підтверджено: Deezer і аудіо збіглися
 Barton,Running Up That Hill (A Deal With God),2022,4 · Танцпол,INT,"Pop, Dance",TRUE,FALSE,FALSE,GREEN,FALSE,FALSE,TRUE,"Кавер Kate Bush, уточнити версію за потреби",03:04,"3,5",108,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
-Тіна Кароль,Щедрик,2022,2 · Спокійно,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:57,"2,0",68,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
 Тіна Кароль,"Добрий вечір тобі, пане господарю",2016,3 · Груві,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:55,"2,5",96,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
-Тіна Кароль,"Ой, хто, хто Миколая любить",2015,2 · Спокійно,UA,,,,TRUE,GREEN,FALSE,FALSE,TRUE,mp3uk: не знайдено (запит без варіацій),04:13,"1,0",62,Консенсус аудіо: октава визначена за енергією (півтакт/подвійний)
 "alyona alyona, KOLA, Jerry Heil",Щедра ніч,2023,2 · Спокійно,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:55,"2,0",83,"Консенсус аудіо: 92% оцінок збігаються, незалежного джерела нема"
 KRUTЬ,Забери мене до себе на Різдво,2020,2 · Спокійно,UA,,,,TRUE,GREEN,FALSE,FALSE,TRUE,meloua: відкрито; musiua: відкрито,02:56,"2,0",68,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
-Христина Соловій,Народився Бог на санях,2023,1 · Повільно,UA,,,,TRUE,GREEN,FALSE,FALSE,TRUE,mp3uk: відкрито,02:41,"1,0",56,Потребує ручної перевірки: аудіо нестабільне (25% збігу); виправлено ×½: Deezer/Spotify подвоюють темп балад
 KAZKA,Різдвяна,2021,4 · Танцпол,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:48,"3,5",162,"Консенсус аудіо: 75% оцінок збігаються, незалежного джерела нема"
 NK,Різдвяна,2017,2 · Спокійно,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:36,"1,5",101,Підтверджено: Deezer і аудіо збіглися
 Гайдамаки,Свят Вечір,2002,4 · Танцпол,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,"рік приблизний (2002), уточнити",03:42,"4,0",144,"Консенсус аудіо: 75% оцінок збігаються, незалежного джерела нема"
-The Вйо,Коляда,2017,4 · Танцпол,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:18,"4,0",164,Підтверджено: Deezer і аудіо збіглися
 Очеретяний кіт,"Ой, посеред двору",2023,3 · Груві,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:36,"3,5",81,"Потребує ручної перевірки: невідомо, 81 чи 161 (октава)"
 Kozak System,Різдвяна балада,2016,1 · Повільно,UA,,,,TRUE,GREEN,FALSE,FALSE,TRUE,mp3uk: відкрито,03:27,"1,0",72,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
 Kozak System,Різдво і Маланка,2022,4 · Танцпол,UA,,,,TRUE,GREEN,FALSE,FALSE,TRUE,mp3uk: відкрито,03:20,"4,0",152,"Консенсус аудіо: 75% оцінок збігаються, незалежного джерела нема"
 TARABAROVA,Різдво,2024,3 · Груві,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:47,"3,0",96,Потребує ручної перевірки: аудіо нестабільне (67% збігу)
-Руслана,"Добрий вечір тобі, пане господарю",2003,4 · Танцпол,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,"рік приблизний (2003), уточнити",02:49,"4,0",123,"Консенсус аудіо: 75% оцінок збігаються, незалежного джерела нема"
-Тарас Чубай,Миколай Бородатий,2003,2 · Спокійно,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:25,"2,0",68,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
 Ірина Федишин,На Різдво,2021,4 · Танцпол,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:28,"3,5",123,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
-Олександр Кварта,Різдвяна мелодія,2024,2 · Спокійно,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:06,"2,0",59,Консенсус аудіо: октава визначена за енергією (півтакт/подвійний)
 Олександр Пономарьов,Христос Народився,2021,3 · Груві,UA,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:31,"3,0",136,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
 Ірина Федишин,"Хай Ісус, мале дитя",2016,3 · Груві,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:06,"3,0",96,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
 Роман Скорпіон,"Колядуй, Україно",2021,4 · Танцпол,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:17,"4,0",103,"Консенсус аудіо: 100% оцінок збігаються, незалежного джерела нема"
 Олександр Пономарьов,Колядує Україна,2018,3 · Груві,UA,Pop,,,TRUE,GREEN,FALSE,FALSE,TRUE,скачано (z3.fm),02:29,"3,0",108,"Консенсус аудіо: 83% оцінок збігаються, незалежного джерела нема"
 Lila Vi,Світла коляда,2025,2 · Спокійно,UA,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:35,"2,0",68,"Консенсус аудіо: 83% оцінок збігаються, незалежного джерела нема"
-Bing Crosby,White Christmas,1942,2 · Спокійно,INT,"Українське, Holiday",,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:22,"2,0",96,"Підтверджено: Deezer (96, аудіо 123)"
-Bing Crosby,Silver Bells,1945,2 · Спокійно,INT,Pop,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:03,"2,0",102,"Підтверджено: Deezer (102, аудіо 108)"
 Nat King Cole,The Christmas Song,1955,1 · Повільно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:12,"1,0",69,Підтверджено: karaoke-version (DJ-бази 129 = подвоєння)
 Dean Martin,Let It Snow! Let It Snow! Let It Snow!,1959,4 · Танцпол,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,01:57,"3,5",133,Підтверджено: Deezer і аудіо збіглися
 Dean Martin,Winter Wonderland,1959,3 · Груві,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,01:54,"3,0",129,Підтверджено: songbpm (129)
 Ella Fitzgerald,Have Yourself a Merry Little Christmas,1960,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:00,"2,0",112,Підтверджено: Deezer і аудіо збіглися
 Frank Sinatra,The Christmas Waltz,1954,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:12,"2,0",94,"Підтверджено: Deezer (94, аудіо 123)"
-Vince Guaraldi Trio,Christmas Time Is Here,1965,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:43,"1,5",75,"Підтверджено: Deezer (75, аудіо 117)"
-Vince Guaraldi Trio,Linus and Lucy,1965,4 · Танцпол,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:04,"4,0",164,Підтверджено: Deezer і аудіо збіглися
-The Carpenters,"Merry Christmas, Darling",1970,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:05,"2,0",82,Підтверджено: Deezer; виправлено ×½ (повільний трек)
-The Carpenters,Sleigh Ride,1978,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:39,"2,0",99,Підтверджено: Deezer і аудіо збіглися
 Céline Dion,O Holy Night,1998,1 · Повільно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,05:20,"1,0",74,"Підтверджено: Deezer (149, аудіо 117); виправлено октаву за енергією"
 Christina Aguilera,These Are the Special Times,2000,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,"виконавиця Christina Aguilera (2000), оригінал Céline Dion (1998)",04:30,"2,0",124,Підтверджено: Deezer і аудіо збіглися
 Céline Dion,Don't Save It All for Christmas Day,1998,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,04:37,"2,0",108,Підтверджено: Deezer і аудіо збіглися
@@ -361,7 +347,6 @@ Pentatonix,Little Drummer Boy,2013,3 · Груві,INT,Holiday,,,TRUE,GREEN,FALS
 Pentatonix,That's Christmas to Me,2014,1 · Повільно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:02,"1,0",84,"Підтверджено: Deezer (168, аудіо 112); виправлено октаву за енергією"
 Josh Groban,Believe,2004,2 · Спокійно,INT,Саундтрек,,,TRUE,GREEN,FALSE,FALSE,TRUE,,04:18,"1,5",78,Підтверджено: Deezer; виправлено ×½ (повільний трек)
 John Williams,Somewhere in My Memory,1992,2 · Спокійно,INT,Саундтрек,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:47,"1,5",74,"Підтверджено: Deezer (148, аудіо 123); виправлено октаву за енергією"
-The Polar Express Cast,When Christmas Comes to Town,2004,2 · Спокійно,INT,Саундтрек,,,TRUE,GREEN,FALSE,FALSE,TRUE,,02:03,"1,5",72,"Підтверджено: Deezer (144, аудіо 136); виправлено октаву за енергією"
 Frozen Cast,Do You Want to Build a Snowman?,2013,2 · Спокійно,INT,Саундтрек,,,FALSE,GREEN,FALSE,FALSE,TRUE,,02:50,"2,0",74,"Підтверджено: Deezer (148, аудіо 144); виправлено октаву за енергією"
 Frozen 2 Cast,Show Yourself,2019,3 · Груві,INT,Саундтрек,,,FALSE,GREEN,FALSE,FALSE,TRUE,,04:17,"3,0",123,Підтверджено: веб-джерела (120–123)
 Melanie Thornton,Wonderful Dream (Holidays Are Coming),2001,3 · Груві,INT,Pop,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:51,"3,0",150,Підтверджено: Deezer і аудіо збіглися
@@ -370,8 +355,6 @@ Ariana Grande,Winter Things,2015,3 · Груві,INT,Holiday,,,TRUE,GREEN,FALSE,
 Kelly Clarkson,Wrapped in Red,2013,4 · Танцпол,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:36,"3,5",124,Підтверджено: Deezer і аудіо збіглися
 Mariah Carey,Miss You Most (At Christmas Time),1994,1 · Повільно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,04:33,"1,0",72,Підтверджено: Deezer; виправлено ×½ (повільний трек)
 Chris Rea,Driving Home for Christmas,1986,2 · Спокійно,INT,Rock,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:59,"2,0",90,Підтверджено: Deezer і аудіо збіглися
-The Pretenders,2000 Miles,1983,2 · Спокійно,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:39,"2,0",100,Підтверджено: Deezer; виправлено ×½ (повільний трек)
-Trans-Siberian Orchestra,Christmas Eve / Sarajevo 12/24,1996,3 · Груві,INT,Holiday,,,TRUE,GREEN,FALSE,FALSE,TRUE,,03:25,"2,5",186,Підтверджено: Deezer і аудіо збіглися
 Elvis Presley,Can't Help Falling in Love,1961,2 · Спокійно,INT,Pop,,,FALSE,BLUE,FALSE,FALSE,TRUE,,03:03,"2,0",101,Підтверджено: Deezer і аудіо збіглися
 Ed Sheeran,Perfect,2017,3 · Груві,INT,Pop,,,FALSE,BLUE,FALSE,FALSE,TRUE,,04:23,"3,0",95,Підтверджено: Deezer і аудіо збіглися
 Ed Sheeran,Thinking Out Loud,2014,3 · Груві,INT,Pop,,,FALSE,BLUE,FALSE,FALSE,TRUE,,03:39,"3,0",158,Підтверджено: Deezer і аудіо збіглися
