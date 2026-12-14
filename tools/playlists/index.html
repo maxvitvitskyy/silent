@@ -286,7 +286,7 @@ body.tl-mac .tlv-acts .tlv-loop{margin-top:0}
 .tlv-ghost{box-shadow:0 24px 48px -16px rgba(0,0,0,.9),0 0 0 1px var(--c,#c6ff00);background:rgba(24,24,28,.96)!important;transition:none!important}
 .tlv-drop{position:fixed;z-index:199;width:4px;border-radius:4px;pointer-events:none;box-shadow:0 0 14px currentColor}
 @media (max-width:720px){.tlv-top{padding:10px 12px;gap:10px}.tlv-hint{display:none}.tlv-zoom{margin-left:0;width:100%;font-size:11px}.tlv-zoom input{flex:1;width:auto}.tlv-lab{width:96px;padding:0 6px 0 10px;gap:3px}.tlv-lab b{font-size:12px}.tlv-lab small{font-size:10.5px}.tlv-hpi{width:22px;height:22px}.tlv-hpi .i{width:13px;height:13px}.tlv-hd{gap:6px}.tlv-shuf{padding:4px 7px;font-size:10.5px}.tlv-shuf span{display:none}.tlv-meta>b{font-size:12px}.tlv-meta>i{font-size:11px}.tlv-meta>em{font-size:10.5px}}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;position:relative;z-index:20}
 .search{position:relative}
 .search input{width:260px;background:rgba(255,255,255,.05);border:1px solid var(--divider);border-radius:var(--r-pill);padding:9px 14px 9px 38px;color:var(--ink);font:500 13.5px/1.2 var(--body)}
 .search input::placeholder{color:var(--ink-subtle)}
@@ -2287,7 +2287,9 @@ function go(v){
   r.dataset.vdir=d>0?'fwd':'back'; r.classList.add('vt-view');
   /* нові вузли вмісту отримують клас появи; повторний render() створює вже звичайні вузли, тож анімація не перезапускається.
      Вкладки (.seg) не чіпаємо: вони стоять на місці, а пливе лише пігулка. */
-  const enter=()=>{goNow(v);document.querySelectorAll('#main>:not(.head),#main>.head>:not(.seg),#rail>.rail-body').forEach(el=>el.classList.add('v-in'))};
+  const enter=()=>{goNow(v);document.querySelectorAll('#main>:not(.head),#main>.head>:not(.seg),#rail>.rail-body').forEach(el=>{el.classList.add('v-in');
+    /* після появи клас знімаємо: анімація з fill both лишала на блоці transform, і випадні меню панелі (програма вечора) опинялись під шкалою треків */
+    el.addEventListener('animationend',function f(e){if(e.target===el){el.classList.remove('v-in');el.removeEventListener('animationend',f)}})})};
   const t=document.startViewTransition(enter);
   t.finished.finally(()=>{r.classList.remove('vt-view');setTimeout(()=>{delete r.dataset.vdir},400)});
 }
