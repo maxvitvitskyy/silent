@@ -9221,3 +9221,15 @@ for _o, _n in _BLOG_LINKS_2026_12:
     assert _v is not None, _o[:80]
     T_PAGE_ALL[_n] = _v
     if '<a href="/' in _n: T_PAGE_ALL[_en_href(_n)] = _en_href(_v)
+
+# Лід «Інші формати» на кіно й дівич-вечорі був скопійований зі сторінки домашніх вечірок (14.12.2026): виправлено UA і EN.
+_LEAD_FIX_2026_12 = [
+    ('Silent Disco можна адаптувати не лише до домашньої вечірки, а й до <a href="/experiences/festivals/">фестивалів</a>, <a href="/experiences/conferences/">конференцій</a>, <a href="/experiences/yoga/">йоги та wellness</a>, корпоративів і приватних вечірок. Оберіть формат, який найближчий до вашої події. Поради шукайте в <a href="/blog/">блозі</a>: <a href="/blog/yak-orhanizuvaty-kinopokaz-prosto-neba/">як організувати кінопоказ просто неба</a> і <a href="/blog/kino-prosto-neba-u-dvori-terasi/">кіно у дворі, на терасі чи даху</a>.', 'Silent Disco можна адаптувати не лише до кінопоказу просто неба, а й до <a href="/experiences/festivals/">фестивалів</a>, <a href="/experiences/conferences/">конференцій</a>, <a href="/experiences/yoga/">йоги та wellness</a>, корпоративів і приватних вечірок. Оберіть формат, який найближчий до вашої події. Поради шукайте в <a href="/blog/">блозі</a>: <a href="/blog/yak-orhanizuvaty-kinopokaz-prosto-neba/">як організувати кінопоказ просто неба</a> і <a href="/blog/kino-prosto-neba-u-dvori-terasi/">кіно у дворі, на терасі чи даху</a>.', 'an open-air film screening'),
+    ('Silent Disco можна адаптувати не лише до домашньої вечірки, а й до <a href="/experiences/festivals/">фестивалів</a>, <a href="/experiences/conferences/">конференцій</a>, <a href="/experiences/yoga/">йоги та wellness</a>, корпоративів і приватних вечірок. Оберіть формат, який найближчий до вашої події.', 'Silent Disco можна адаптувати не лише до дівич-вечора, а й до <a href="/experiences/festivals/">фестивалів</a>, <a href="/experiences/conferences/">конференцій</a>, <a href="/experiences/yoga/">йоги та wellness</a>, корпоративів і приватних вечірок. Оберіть формат, який найближчий до вашої події.', 'a hen party'),
+]
+for _o, _n, _en in _LEAD_FIX_2026_12:
+    _v = T_PAGE_ALL.get(_o)
+    assert _v is not None and 'a home party' in _v, _o[:80]
+    _v = _v.replace('a home party', _en, 1)
+    T_PAGE_ALL[_n] = _v
+    if '<a href="/' in _n: T_PAGE_ALL[_en_href(_n)] = _en_href(_v)
