@@ -74,9 +74,14 @@ body::before{content:"";position:fixed;right:-240px;top:-260px;width:720px;heigh
 /* Плавне перемикання розділів (див. go()). Знімок усього вмісту (view-transition для #main) давав ривок: великий
    знімок ставав на місце з вертикальним зсувом. Тому View Transition лишився тільки для лаймової пігулки вкладки, а вміст
    міняється одразу й з'являється звичайною CSS-анімацією (лише прозорість і невеликий зсув убік, без руху по вертикалі). */
-html.vt-view .seg button[aria-selected=true]{view-transition-name:view-tab}
-::view-transition-group(view-tab){animation-duration:.38s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
-::view-transition-old(view-tab),::view-transition-new(view-tab){animation-duration:.22s}
+/* Лаймова пігулка вкладок розділів — окремий шар під кнопками, що їде від вкладки до вкладки (segInd() у JS).
+   Раніше її морфив View Transition: знімок кнопки розтягувався з однієї ширини в іншу, і текст на мить сплющувало. */
+.seg.has-ind{position:relative}
+.seg.has-ind button{position:relative;z-index:1;transition:color .28s var(--ease)}
+.seg.has-ind button[aria-selected=true]{background:none}
+.seg-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:var(--r-pill);background:var(--accent);pointer-events:none;
+  transition:transform .42s cubic-bezier(.16,1,.3,1),width .42s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){.seg-ind{transition:none}}
 :root.vt-view::view-transition-old(root){animation:none;opacity:0}
 :root.vt-view::view-transition-new(root){animation:none}
 .v-in{animation:vtViewIn .34s cubic-bezier(.16,1,.3,1) both}
@@ -1206,27 +1211,27 @@ function bpmRangeHTML(key,a){
     <div class="bpmr-v"><span>${lo}</span><span>ударів на хвилину</span><span>${hi}</span></div></div>`}
 const R=(o)=>Object.assign({lang:'all',e:[],bpm:[],dec:[],gen:[],flag:[],src:[],ids:[]},o);
 const PRESETS=[
- {id:'energy',name:'За енергією',icon:'bolt',tag:'Драйв · вайб · повільні',sub:'Розподіл за енергією треку. Повільні гарантовано не потраплять у драйвовий канал.',
+ {id:'energy',name:'За енергією',icon:'bolt',tag:'Драйв · вайб · повільні',sub:'Повільні треки ніколи не потраплять у драйвовий канал.',
   ch:[{n:'Драйв',d:'Енергія 4–5.',r:R({e:[4,5]})},{n:'Вайб',d:'Енергія 3–4.',r:R({e:[3,4]})},{n:'Повільні',d:'Енергія 1–2.',r:R({e:[1,2]})}]},
- {id:'bpm',name:'За темпом',icon:'metronome',tag:'Повільні · середні · швидкі',sub:'Розподіл за BPM: повільні (до 100), середні (100–119) і швидкі (120 і вище) на окремих каналах. Корисно, щоб біг, танці й спокійні хвилини не змішувались.',
+ {id:'bpm',name:'За темпом',icon:'metronome',tag:'Повільні · середні · швидкі',sub:'Повільні до 100 BPM, середні 100–119, швидкі від 120.',
   ch:[{n:'Швидкі',d:'BPM 120 і вище.',r:R({bpm:[120,BHI]})},{n:'Середні',d:'BPM 100–119.',r:R({bpm:[100,119]})},{n:'Повільні',d:'BPM до 100.',r:R({bpm:[BLO,99]})}]},
- {id:'gen',name:'Битва поколінь',icon:'hourglass',tag:'Три покоління на трьох каналах',sub:'Кожне покоління на своєму каналі. Лише треки з енергією 3+, щоб усі канали танцювали.',
+ {id:'gen',name:'Битва поколінь',icon:'hourglass',tag:'Три покоління на трьох каналах',sub:'Кожне покоління на своєму каналі, лише танцювальні треки.',
   ch:[{n:'До 1990',d:'60-ті, 70-ті, 80-ті.',r:R({dec:['60','70','80'],e:[3,4,5]})},{n:'1990–2009',d:'Дискотеки 90-х і нульових.',r:R({dec:['90','00'],e:[3,4,5]})},{n:'2010+',d:'Те, що зараз у навушниках.',r:R({dec:['10','20'],e:[3,4,5]})}]},
- {id:'uaworld',name:'Україна × Світ',icon:'globe',tag:'Окремий український канал',sub:'Окремий український канал і два міжнародні: драйвовий та спокійний.',
+ {id:'uaworld',name:'Україна × Світ',icon:'globe',tag:'Окремий український канал',sub:'Український канал і два світові: драйвовий і спокійний.',
   ch:[{n:'Світ: драйв',d:'Міжнародні хіти, енергія 4–5.',r:R({lang:'int',e:[4,5]})},{n:'Українське',d:'Усі українські треки.',r:R({lang:'ua'})},{n:'Світ: спокійно',d:'Міжнародні, енергія 1–3.',r:R({lang:'int',e:[1,2,3]})}]},
  {id:'retro',name:'Дискотека 70–90-х',icon:'cassette',tag:'Ретро для аудиторії 35+',sub:'Ретро-вечірка за десятиліттями для старшої аудиторії.',
   ch:[{n:'80-ті',d:'Синті-поп, рок-гімни, Modern Talking.',r:R({dec:['80'],e:[3,4,5]})},{n:'90-ті',d:'Євроденс і поп 90-х.',r:R({dec:['90'],e:[3,4,5]})},{n:'До 80-х',d:'Диско, фанк, рок-н-рол.',r:R({dec:['60','70'],e:[3,4,5]})}]},
- {id:'corp',name:'Корпоратив 30+',icon:'briefcase',tag:'Класика, сучасне, українське',sub:'Класика для старших колег, сучасне для молодших, українське для всіх. Повільні балади сюди не входять.',
+ {id:'corp',name:'Корпоратив 30+',icon:'briefcase',tag:'Класика, сучасне, українське',sub:'Класика, сучасне й українське, без повільних балад.',
   ch:[{n:'Класика',d:'Міжнародні хіти до 2000, енергія 3+.',r:R({lang:'int',dec:['60','70','80','90'],e:[3,4,5]})},{n:'Сучасне',d:'Міжнародні після 2000, енергія 3+.',r:R({lang:'int',dec:['00','10','20'],e:[3,4,5]})},{n:'Українське',d:'Українські треки, енергія 3+.',r:R({lang:'ua',e:[3,4,5]})}]},
- {id:'family',name:'Сімейне свято',icon:'balloon',tag:'Для подій з дітьми',sub:'Саундтреки й пісні, які знають усі; позитивний поп; українське. Повільні балади сюди не входять.',
+ {id:'family',name:'Сімейне свято',icon:'balloon',tag:'Для подій з дітьми',sub:'Саундтреки, позитивний поп і українське, без балад.',
   ch:[{n:'Для всіх',d:'Мультфільми і пісні, які знають усі.',r:R({lang:'int',flag:['kids','sing'],e:[3,4,5]})},{n:'Позитивний поп',d:'Міжнародні хіти, енергія 3+.',r:R({lang:'int',e:[3,4,5]})},{n:'Українське',d:'Українські треки, енергія 2+.',r:R({lang:'ua',e:[2,3,4,5]})}]},
- {id:'xmas',name:'Різдвяна ніч',icon:'snow',tag:'Різдво і Новий рік',sub:'Червоний канал — лише різдвяні й новорічні треки. Два інші канали — міжнародні й українські драйвові треки, без різдвяних.',
+ {id:'xmas',name:'Різдвяна ніч',icon:'snow',tag:'Різдво і Новий рік',sub:'Різдвяні треки на червоному, драйв без свят на інших.',
   ch:[{n:'Різдвяний',d:'Різдвяні й новорічні треки. Тільки тут.',r:R({flag:['hol']})},{n:'Світ: драйв',d:'Міжнародні треки, енергія 4–5.',r:R({lang:'int',e:[4,5]})},{n:'Українське: драйв',d:'Українські треки, енергія 4–5.',r:R({lang:'ua',e:[4,5]})}]},
- {id:'karaoke',name:'Караоке-вечір',icon:'mic',tag:'Пісні, які співають усі',sub:'Треки, під які підспівують усі. Червоний — драйв, зелений — середні, синій — українські.',
+ {id:'karaoke',name:'Караоке-вечір',icon:'mic',tag:'Пісні, які співають усі',sub:'Пісні, які співають усі: драйв, середні й українські.',
   ch:[{n:'Драйв',d:'Співають усі, енергія 4–5.',r:R({flag:['sing'],e:[4,5]})},{n:'Середні',d:'Співають усі, енергія 3.',r:R({flag:['sing'],e:[3]})},{n:'Українські',d:'Українські треки, енергія 3–5.',r:R({lang:'ua',e:[3,4,5]})}]},
- {id:'rock',name:'Рок-гімни',icon:'guitar',tag:'Рок від драйву до балад',sub:'Рок-треки на три канали: від гімнів до повільних рокових балад.',
+ {id:'rock',name:'Рок-гімни',icon:'guitar',tag:'Рок від драйву до балад',sub:'Рок на три канали: від гімнів до повільних балад.',
   ch:[{n:'Драйв',d:'Рок, енергія 4–5.',r:R({gen:['rock'],e:[4,5]})},{n:'Середній',d:'Рок, енергія 3.',r:R({gen:['rock'],e:[3]})},{n:'Баладний рок',d:'Рок, енергія 1–2.',r:R({gen:['rock'],e:[1,2]})}]},
- {id:'jazz',name:'Джаз і соул',icon:'vinyl',tag:'Для дорослого вечора',sub:'Джаз і соул на три канали: від груву до тихих вечірніх треків.',
+ {id:'jazz',name:'Джаз і соул',icon:'vinyl',tag:'Для дорослого вечора',sub:'Джаз і соул на три канали: від груву до тихих треків.',
   ch:[{n:'Джаз',d:'Джаз і свінг.',r:R({gen:['jazz']})},{n:'Соул і R&B',d:'Соул і R&B.',r:R({gen:['soul']})},{n:'Тихий вечір',d:'Джаз і соул, енергія 1–2.',r:R({gen:['jazz','soul'],e:[1,2]})}]},
 ];
 /* Різдвяні й новорічні треки (ознака hol = «Різдвяне» або «Новорічне») за замовчуванням лише в каналі «Різдвяний»
@@ -2070,7 +2075,25 @@ function render(){
   if(Math.abs(window.scrollY-winY)>1)window.scrollTo({top:winY,left:0,behavior:'instant'});
   playM(MP);markBars();
   save();/*AFTER-RENDER*/window.__afterRender&&window.__afterRender();
+  segInd();
 }
+/* Пігулка вкладок «Пресети / Бібліотека / Конструктор». render() переносить вкладки в нову шапку розділу, а перенесений вузол
+   втрачає CSS-перехід, тож пігулку спершу без анімації ставимо туди, де вона була, і лише тоді пускаємо до нової вкладки. */
+let segPrev=null;
+function segInd(){
+  const seg=document.querySelector('.seg[aria-label="Розділ"]');if(!seg)return;
+  let ind=seg.querySelector(':scope>.seg-ind');
+  if(!ind){ind=document.createElement('span');ind.className='seg-ind';ind.setAttribute('aria-hidden','true');seg.prepend(ind);seg.classList.add('has-ind')}
+  const b=seg.querySelector('[aria-selected=true]');if(!b||!b.offsetWidth)return;
+  const to={x:b.offsetLeft,w:b.offsetWidth};
+  if(segPrev&&(segPrev.x!==to.x||segPrev.w!==to.w)){
+    ind.style.transition='none';ind.style.setProperty('--x',segPrev.x+'px');ind.style.setProperty('--w',segPrev.w+'px');
+    void ind.offsetWidth;ind.style.transition='';
+  }
+  ind.style.setProperty('--x',to.x+'px');ind.style.setProperty('--w',to.w+'px');segPrev=to;
+}
+/* зміна ширини вікна: пігулку переставляємо миттєво, без їзди */
+addEventListener('resize',()=>{segPrev=null;segInd()});
 /* Скляна капсула перемикача каналів: розмітка перебудовується при кожному render(), тож капсула
    малюється на попередньому каналі й одразу перепливає на новий. */
 let chPrev=S.mch||0;
