@@ -302,7 +302,7 @@
   "title": "Плануєте студентський захід?",
   "text": "Розкажіть SILENT про вашу ідею, дату, місто й орієнтовну кількість гостей, щоб обговорити, чи підійде цей формат для вашої події.",
   "button": "Обговорити захід",
-  "href": "/#book",
+  "href": "/experiences/students/#book",
   "track": "blog-article-student-ideas"
  },
  "og": "/images/blog/og-idei-dlya-studentskoho-zakhodu.jpg"
