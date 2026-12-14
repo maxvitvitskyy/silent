@@ -1109,7 +1109,7 @@ const FALLBACK_URL='/tools/playlists/tracks.csv';
 const MIN=3.9;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let RAW_LINES=0,T=[],BY={},USING_FALLBACK=false,LOADED_AT=null;
-const GEN_KEY={'Pop':'pop','Disco / Funk':'disco','Rock':'rock','Dance':'dance','Soul / R&B':'soul','Jazz / Swing':'jazz','Саундтрек':'ost','Latin / World':'latin','Балада':'ballad','Українське':'ua'};
+const GEN_KEY={'Pop':'pop','Disco / Funk':'disco','Rock':'rock','Dance':'dance','Soul / R&B':'soul','Jazz / Swing':'jazz','Саундтрек':'ost','Latin / World':'latin','Балада':'ballad','Holiday':'hol','Українське':'ua'};
 function parseCSV(s){
   const rows=[];let row=[],f='',q=false;
   s=s.replace(/^\uFEFF/,'');
@@ -1180,7 +1180,7 @@ async function loadData(){
 }
 (async()=>{
 {const err=await loadData();if(err){showLoadError(err);return}}
-const GEN={pop:'Pop',disco:'Disco / Funk',rock:'Rock',dance:'Dance',soul:'Soul / R&B',jazz:'Jazz / Swing',ost:'Саундтрек',latin:'Latin / World',ballad:'Балада',ua:'Українське'};
+const GEN={pop:'Pop',disco:'Disco / Funk',rock:'Rock',dance:'Dance',soul:'Soul / R&B',jazz:'Jazz / Swing',ost:'Саундтрек',latin:'Latin / World',ballad:'Балада',hol:'Holiday',ua:'Українське'};
 const DEC=[['60','до 70-х'],['70','70-ті'],['80','80-ті'],['90','90-ті'],['00','2000-ні'],['10','2010-ті'],['20','2020-ті']];
 const FLG=[['sing','Співають усі'],['kids','Сімейне'],['xmas','Різдвяне'],['ny','Новорічне'],['hol','Різдвяне або новорічне']];
 const SRC=[['R','Червоний'],['G','Зелений'],['B','Синій']];
@@ -1229,8 +1229,8 @@ const PRESETS=[
   ch:[{n:'Джаз',d:'Джаз і свінг.',r:R({gen:['jazz']})},{n:'Соул і R&B',d:'Соул і R&B.',r:R({gen:['soul']})},{n:'Тихий вечір',d:'Джаз і соул, енергія 1–2.',r:R({gen:['jazz','soul'],e:[1,2]})}]},
 ];
 /* Різдвяні й новорічні треки (ознака hol = «Різдвяне» або «Новорічне») за замовчуванням лише в каналі «Різдвяний»
-   пресету «Різдвяна ніч»: звичайне правило їх не бере, а правило з ознакою hol бере лише їх. Вручну перенести можна. */
-const test=r=>t=>((!!t.hol)===r.flag.includes('hol'))&&(r.lang==='all'||(r.lang==='ua')===t.ua)&&(!r.e.length||r.e.includes(t.e))&&inBpm(r.bpm,t)&&(!r.dec.length||r.dec.includes(dec(t)))
+   пресету «Різдвяна ніч»: звичайне правило їх не бере, а правило з ознакою hol (або жанром Holiday) бере лише їх. Вручну перенести можна. */
+const test=r=>t=>((!!t.hol)===(r.flag.includes('hol')||r.gen.includes('hol')))&&(r.lang==='all'||(r.lang==='ua')===t.ua)&&(!r.e.length||r.e.includes(t.e))&&inBpm(r.bpm,t)&&(!r.dec.length||r.dec.includes(dec(t)))
   &&(!r.gen.length||r.gen.some(x=>t.gs.includes(x)))&&(!r.flag.length||r.flag.some(f=>t[f]))&&(!r.src.length||r.src.includes(t.src[0]))
   &&(!r.ids.length||r.ids.map(k=>k.split('|').map(normKey).join('|')).includes(t.id.replace(/#\d+$/,'')));
 const ruleDesc=r=>{const p=[r.lang==='ua'?'Українське':r.lang==='int'?'Міжнародне':'Уся музика'];
