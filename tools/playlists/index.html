@@ -173,6 +173,11 @@ html[data-vdir=back]{--vt-in:-18px}
 .tlv-in{position:relative}
 .tlv-grid{position:absolute;top:30px;bottom:0;width:1px;background:rgba(255,255,255,.045);pointer-events:none}
 .tlv-row{display:flex;border-top:1px solid var(--hair);position:relative}
+/* рамка каналу, що перетікає між колонкою списку й доріжкою таймлайну (tlSwap у скрипті) */
+.ch-morph{position:fixed;z-index:60;pointer-events:none;box-sizing:border-box;border-radius:18px;
+  border:1.5px solid color-mix(in srgb,var(--c) 72%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,transparent));
+  box-shadow:0 18px 40px -22px color-mix(in srgb,var(--c) 60%,#000)}
 .tlv-axr{border-top:0}
 .tlv-lab{position:sticky;left:0;z-index:4;flex:none;box-sizing:border-box;width:124px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:0 10px 0 14px;background:#111113;border-right:1px solid var(--hair);box-shadow:inset 3px 0 0 var(--c)}
 .tlv-hd{display:flex;align-items:center;gap:8px;min-width:0}
@@ -2293,6 +2298,33 @@ function go(v){
   const t=document.startViewTransition(enter);
   t.finished.finally(()=>{r.classList.remove('vt-view');setTimeout(()=>{delete r.dataset.vdir},400)});
 }
+/* Списки ⇄ таймлайн (15.12.2026, impeccable animate). Три канали «повертаються»: вертикальні колонки списків стають
+   горизонтальними доріжками шкали часу і навпаки. Нитка, що тримає око, це колір каналу: рамка кожного каналу перетікає з
+   місця, де він був, туди, де він тепер (накладка .ch-morph, лише 3 елементи поверх сторінки). Новий вміст відкривається
+   вздовж власної осі: таймлайн зліва направо, як іде час, списки згори вниз. «Зменшений рух»: лише коротке проявлення. */
+function tlSwap(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* лише видима частина: доріжка таймлайну завширшки з усю шкалу (тисячі px), тож обрізаємо її вікном прокрутки шкали й екраном */
+  const vis=(r,e)=>{const sc=e&&e.closest('.tlv-sc'),c=sc?sc.getBoundingClientRect():{left:0,right:innerWidth};
+    const l=Math.max(r.left,c.left,0),rt=Math.min(r.right,c.right,innerWidth),t=Math.max(r.top,0),b=Math.min(r.bottom,innerHeight);
+    return rt-l>8&&b-t>8?{l,t,w:rt-l,h:b-t}:null};
+  const grab=()=>S.tlv?[...document.querySelectorAll('.tlv-row[data-ch]')].map(e=>[+e.dataset.ch,e]):[...document.querySelectorAll('.board>section.col')].map((e,i)=>[i,e]);
+  const from=new Map(grab().map(([i,e])=>[i,vis(e.getBoundingClientRect(),e)]));
+  S.tlv=!S.tlv;S.focus=null;save();render();
+  const box=document.querySelector(S.tlv?'.tlv':'.board');if(!box)return;
+  box.style.opacity='0';
+  /* у кадрі після render() таймлайн уже підігнав масштаб (tlFit у попередньому rAF), тож доріжки на своїх місцях */
+  requestAnimationFrame(()=>{box.style.opacity='';
+    if(reduce){box.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});return}
+    const E='cubic-bezier(.16,1,.3,1)',g=r=>({left:r.l+'px',top:r.t+'px',width:r.w+'px',height:r.h+'px'});
+    grab().forEach(([i,e],k)=>{const a=from.get(i),b=vis(e.getBoundingClientRect(),e);if(!a||!b)return;
+      const m=document.createElement('div');m.className='ch-morph';m.setAttribute('aria-hidden','true');m.style.setProperty('--c',CH[i].c);document.body.appendChild(m);
+      m.animate([{...g(a),opacity:0},{opacity:1,offset:.14},{opacity:.85,offset:.62},{...g(b),opacity:0}],{duration:640,delay:k*50,easing:E,fill:'both'}).finished.finally(()=>m.remove());
+    });
+    const hide=S.tlv?'inset(0 100% 0 0 round 18px)':'inset(0 0 100% 0 round 18px)';
+    box.animate([{clipPath:hide,opacity:.35},{clipPath:'inset(0 0 0 0 round 18px)',opacity:1}],{duration:580,delay:110,easing:E,fill:'backwards'});
+  });
+}
 function loadFrom(id){const p=getPreset(id);S.b={from:p.id,ch:p.ch.map(c=>({on:true,n:c.n,r:JSON.parse(JSON.stringify(c.r))}))};delete S.ov.builder}
 
 const setStat=()=>{const set=S.onlyDl?T.filter(t=>t.dl):T;const ua=set.filter(t=>t.ua).length;document.getElementById('stat').innerHTML=`<li><b>${set.length}</b> ${pl(set.length,'трек','треки','треків')}</li><li><b>${ua}</b> <span class="lw">${pl(ua,'українське','українські','українських')}</span><span class="sw">укр.</span></li><li><b><span class="lg">≈ </span><span class="lw">${fmtH(set.length)}</span><span class="sw">${(m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0'))(Math.round(set.length*MIN))} год</span></b> <span class="lg">музики</span></li>`;};setStat();
@@ -2338,7 +2370,7 @@ document.addEventListener('click',e=>{
   if(d.tlz){S.tlz=+d.tlz;save();render();return}
   switch(t.id){
     case 'railTog':{ railCollapsed=!railCollapsed; store.set('railCollapsed',railCollapsed); t.setAttribute('aria-expanded',String(!railCollapsed)); renderRail(compute()); break }
-    case 'tlView':S.tlv=!S.tlv;S.focus=null;save();render();break;
+    case 'tlView':tlSwap();break;
     case 'magic':{
       const r=magicBalance();
       if(!r||!r.en){toast('Magic: немає увімкнених каналів');break}
