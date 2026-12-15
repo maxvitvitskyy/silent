@@ -1222,6 +1222,35 @@ T_PAGE_ALL = {
   "Silent Disco works for more than corporate parties. The format can be used for conferences, trainings, release presentations, charity galas and other events where quality sound and freedom in organising the space matter. Ideas and tips are in the <a href=\"/blog/\">blog</a> (in Ukrainian).",
 "Що кажуть ті, хто це відчув":
   "What those who felt it say",
+  # Блок «Що входить» замість відгуків-заглушок (15.12.2026).
+"Що команда отримує в базовій ціні":
+  "What your team gets in the base price",
+"Від 12 000 грн за 40 навушників на 4 години. Техніку й супровід беремо на себе, а ви займаєтеся колегами.":
+  "From 12,000 UAH for 40 headphones for 4 hours. We take care of the equipment and support, and you take care of your colleagues.",
+"Навушники й канали":
+  "Headphones and channels",
+"Від 40 бездротових навушників з LED-підсвіткою, три музичні канали одночасно. Заряду вистачає на 10+ годин, запасні навушники в комплекті.":
+  "From 40 wireless headphones with LED lights, three music channels at once. The charge lasts 10+ hours, and spare headphones come with the set.",
+"Приїжджаємо орієнтовно за 30 хвилин до початку, збираємо систему й перевіряємо сигнал ще до першого гостя.":
+  "We arrive about 30 minutes before the start, set up the system and check the signal before the first guest arrives.",
+"Видача й збір навушників":
+  "Handing out and collecting headphones",
+"Наш представник сам видає навушники на вході й забирає їх наприкінці, тож вашій команді не треба за цим стежити.":
+  "Our representative hands out the headphones at the entrance and collects them at the end, so your team doesn't have to keep track of them.",
+"Мікрофон для промов":
+  "A microphone for speeches",
+"Для привітань і подяк ми знизимо музику або поставимо її на паузу, і голос прозвучить у навушниках кожного.":
+  "For greetings and thank-yous we lower or pause the music, and the voice is heard in everyone's headphones.",
+"Три готові плейлисти":
+  "Three ready playlists",
+"Музику підбираємо наперед, тож діджей не обов’язковий. Живий DJ-сет можна обговорити окремо.":
+  "We pick the music in advance, so a DJ is optional. A live DJ set can be discussed separately.",
+"Демонтаж":
+  "Dismantling",
+"Після завершення збираємо й забираємо все обладнання самі.":
+  "When it's over, we pack up and take away all the equipment ourselves.",
+"Точну суму для вашої команди покаже <a href=\"#price\">калькулятор нижче</a>.":
+  "The <a href=\"#price\">calculator below</a> shows the exact amount for your team.",
 "Скільки навушників потрібно замовити й скільки це коштує?":
   "How many headphones do I need to order and how much does it cost?",
 "Один навушник потрібен кожному учаснику, який хоче слухати музику. Мінімальне замовлення SILENT: 40 навушників на 4 години, від 12 000 грн. У базовий комплект входять доставка, встановлення, супровід і вивезення. Додаткові навушники, години та опції впливають на вартість. Калькулятор допоможе попередньо розрахувати бюджет для вашої команди.":
