@@ -12,7 +12,7 @@
  "date": "16 листопада 2026",
  "read": "8 хв читання",
  "date_iso": "2026-11-16",
- "modified_iso": "2026-11-16",
+ "modified_iso": "2026-12-17",
  "cover": {
   "src": "/images/runs-walks/tantsiuvalna-khoda-mistom.webp",
   "alt": "Танцювальна хода містом: молодь танцює на ходу в навушниках SILENT"
@@ -63,6 +63,31 @@
     "Детальніше про формат: [[/experiences/runs-walks/|навушники SILENT для забігів і прогулянок]]. А якщо група не танцює, а біжить, читайте, [[/blog/yak-orhanizuvaty-zabih/|як організувати забіг]]."
    ],
    "lead_cols": true
+  },
+  {
+   "type": "video",
+   "title": "Як це виглядає: Silent Disco на відео",
+   "lead": "Короткі відео з наших вечірок: так Silent Disco виглядає для гостей.",
+   "clips": [
+    {
+     "n": 3
+    },
+    {
+     "n": 6
+    },
+    {
+     "n": 1
+    },
+    {
+     "n": 5
+    },
+    {
+     "n": 2
+    },
+    {
+     "n": 4
+    }
+   ]
   },
   {
    "type": "text",

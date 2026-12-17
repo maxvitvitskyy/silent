@@ -12,7 +12,7 @@
  "date": "14 листопада 2026",
  "read": "10 хв читання",
  "date_iso": "2026-11-14",
- "modified_iso": "2026-11-14",
+ "modified_iso": "2026-12-17",
  "cover": {
   "src": "/images/wedding/vesillya-pochatok-tantsiv-pid-girlyandamy.webp",
   "alt": "Гості весілля починають танцювати в навушниках під гірляндами"
@@ -175,6 +175,31 @@
      "src": "/images/wedding/guests-table-conversation.webp",
      "pos": "50% 45%",
      "alt": "Гості весілля спілкуються за столом при свічках"
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "title": "Як це виглядає: Silent Disco на відео",
+   "lead": "Короткі відео з наших вечірок: так Silent Disco виглядає для гостей.",
+   "clips": [
+    {
+     "n": 2
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 6
+    },
+    {
+     "n": 1
+    },
+    {
+     "n": 4
+    },
+    {
+     "n": 5
     }
    ]
   },

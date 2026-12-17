@@ -283,6 +283,31 @@
    ]
   },
   {
+   "type": "video",
+   "title": "Як це виглядає: Silent Disco на відео",
+   "lead": "Короткі відео з наших вечірок: так Silent Disco виглядає для гостей.",
+   "clips": [
+    {
+     "n": 6
+    },
+    {
+     "n": 4
+    },
+    {
+     "n": 2
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 5
+    },
+    {
+     "n": 1
+    }
+   ]
+  },
+  {
    "type": "text",
    "title": "Чому Silent Disco може підійти для дня народження",
    "cols": [
@@ -387,7 +412,7 @@
  ],
  "date_iso": "2026-10-08",
  "seo_title": "Як відсвяткувати день народження: 9 ідей і план | SILENT",
- "modified_iso": "2026-10-19",
+ "modified_iso": "2026-12-17",
  "og": "/images/blog/og-yak-vidsvyatkuvaty-den-narodzhennya.jpg",
  "cta": {
   "title": "Оберіть формат свого дня народження",

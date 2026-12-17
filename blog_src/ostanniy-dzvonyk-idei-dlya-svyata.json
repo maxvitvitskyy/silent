@@ -205,6 +205,31 @@
    "marks": "icons"
   },
   {
+   "type": "video",
+   "title": "Як це виглядає: Silent Disco на відео",
+   "lead": "Короткі відео з наших вечірок: так Silent Disco виглядає для гостей.",
+   "clips": [
+    {
+     "n": 6
+    },
+    {
+     "n": 4
+    },
+    {
+     "n": 2
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 5
+    },
+    {
+     "n": 1
+    }
+   ]
+  },
+  {
    "type": "text",
    "title": "Організація Silent Disco для шкільного свята від SILENT",
    "cols": [
@@ -255,7 +280,7 @@
  ],
  "date_iso": "2026-10-16",
  "seo_title": "Останній дзвоник: ідеї для сучасного шкільного свята — SILENT",
- "modified_iso": "2026-10-19",
+ "modified_iso": "2026-12-17",
  "og": "/images/blog/og-ostanniy-dzvonyk-idei-dlya-svyata.jpg",
  "cta": {
   "title": "Готуєте останній дзвоник?",
