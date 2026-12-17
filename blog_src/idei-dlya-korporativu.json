@@ -216,17 +216,27 @@
    ]
   },
   {
-   "type": "photos",
-   "images": [
+   "type": "video",
+   "title": "Як це виглядає: Silent Disco на відео",
+   "lead": "Короткі відео з наших вечірок: так Silent Disco виглядає для гостей.",
+   "clips": [
     {
-     "src": "/images/corp/korporatyv-tanets-pary-pid-svitlom.webp",
-     "pos": "50% 35%",
-     "alt": "Колеги танцюють на корпоративі в навушниках Silent Disco: чоловік у піджаку й жінка в сукні"
+     "n": 1
     },
     {
-     "src": "/images/corp/korporatyv-shchaslyva-para-v-navushnykakh.webp",
-     "pos": "50% 30%",
-     "alt": "Двоє колег усміхаються разом у навушниках Silent Disco із зеленою підсвіткою на корпоративі"
+     "n": 4
+    },
+    {
+     "n": 6
+    },
+    {
+     "n": 2
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 5
     }
    ]
   },
@@ -247,6 +257,21 @@
       "p": "Якщо шукаєте формат саме для корпоративної події, перегляньте сторінку [[/experiences/corporate/|Silent Disco для корпоративів]]. Ширший вибір форматів є в каталозі [[/experiences/|Тихих вражень]], а про правила тиші й вечірку без шуму ми розповідали в статті [[/blog/vechirka-bez-shumu-sysidy/|Як провести вечірку, щоб не заважати сусідам]]. Для дня народження є окрема стаття [[/blog/yak-vidsvyatkuvaty-den-narodzhennya/|Як відсвяткувати день народження]]."
      }
     ]
+   ]
+  },
+  {
+   "type": "photos",
+   "images": [
+    {
+     "src": "/images/corp/korporatyv-tanets-pary-pid-svitlom.webp",
+     "pos": "50% 35%",
+     "alt": "Колеги танцюють на корпоративі в навушниках Silent Disco: чоловік у піджаку й жінка в сукні"
+    },
+    {
+     "src": "/images/corp/korporatyv-shchaslyva-para-v-navushnykakh.webp",
+     "pos": "50% 30%",
+     "alt": "Двоє колег усміхаються разом у навушниках Silent Disco із зеленою підсвіткою на корпоративі"
+    }
    ]
   },
   {
@@ -336,7 +361,7 @@
  ],
  "date_iso": "2026-10-08",
  "seo_title": "Ідеї для корпоративу: 6 розваг без конкурсів | SILENT",
- "modified_iso": "2026-10-19",
+ "modified_iso": "2026-12-17",
  "og": "/images/blog/og-idei-dlya-korporativu.jpg",
  "cta": {
   "title": "Перевірте дату свого корпоративу",

@@ -9155,3 +9155,39 @@ body:has(.legal-toc){overflow-x:clip}
   .ab-hero-video{top:60px}
   .ab-hero-video video{object-position:50% 30%}
 }
+
+/* Відео в статті (.art-vids): стрічка вертикальних роликів 9:16, що гортається (scroll-snap), по три в кадрі на ширину тексту, скруглення як
+   у .art-photos. Постер і лаймова кнопка «грати», як у галереї «Атмосфера». Саме відео вантажиться лише після натискання (preload="none").
+   Без скрипту видно рідні елементи керування відео, а гортати можна й скролом, а з ним (.is-js) їх ховає site.js до першого натискання
+   й показує кнопки листання. На телефоні ролики ширші (видно край наступного), кнопок нема: гортають пальцем. */
+.art-vids-wrap { grid-column: 1 / -1; margin-top: 8px; min-width: 0; }
+.art-vids { --vg: var(--art-colgap); display: flex; gap: var(--vg); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.art-vids::-webkit-scrollbar { display: none; }
+.art-vid { position: relative; margin: 0; flex: 0 0 calc((100% - 2 * var(--vg)) / 3); scroll-snap-align: start; }
+.art-vid video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 32px; background: #0a0a0b; }
+.art-vid-play { display: none; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; align-items: center; justify-content: center; background: var(--lime); color: #0a0a0b; box-shadow: 0 10px 34px rgba(0,0,0,.45); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.art-vid.is-js .art-vid-play { display: inline-flex; }
+.art-vid.is-js.is-playing .art-vid-play { display: none; }
+.art-vid-play:hover { transform: scale(1.08); }
+.art-vids-nav { display: none; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.art-vids-wrap.is-js .art-vids-nav { display: flex; }
+.art-vids-btn { width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, border-color .2s, color .2s, opacity .2s; }
+.art-vids-btn:hover:not(:disabled) { background: var(--lime); border-color: var(--lime); color: #0a0a0b; }
+.art-vids-btn:disabled { opacity: .3; cursor: default; }
+/* Десктоп: ролики менші (видно чотири з половиною), а краї стрічки плавно згасають у фейд там, де є куди гортати (.can-prev / .can-next ставить site.js). */
+@media (min-width: 1041px) {
+  .art-vid { flex-basis: calc((100% - 4 * var(--vg)) / 4.5); }
+  .art-vid video { border-radius: 24px; }
+  .art-vids { --fl: 0px; --fr: 0px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
+  .art-vids-wrap.can-prev .art-vids { --fl: 90px; }
+  .art-vids-wrap.can-next .art-vids { --fr: 90px; }
+}
+@media (max-width: 1040px) { .art-vid { flex-basis: calc((100% - var(--vg)) / 2); } }
+@media (max-width: 720px) {
+  /* Стрічка виходить за обидва краї екрана (повна ширина вікна), перший ролик вирівняний по тексту, останній доїжджає до краю. */
+  .art-vids { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
+  .art-vid { scroll-snap-align: center; }
+  .art-vid { flex-basis: 68%; }
+  .art-vid video { border-radius: 24px; }
+  .art-vids-wrap.is-js .art-vids-nav { display: none; }
+}

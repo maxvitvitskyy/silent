@@ -599,6 +599,25 @@ def article_blocks(blocks):
             note = '<p class="art-chart-note">%s</p>' % inline(b['note']) if b.get('note') else ''
             out.append('<section class="art-blk"><div class="art-cols"><h2>%s</h2>%s<ol class="art-chart">%s</ol>%s</div></section>'
                        % (esc(b['title']), lead, ''.join(row(i, r) for i, r in enumerate(b['rows'])), note))
+        elif t == 'video':
+            # Ряд вертикальних роликів 9:16 (наші відео з подій, video/web/silent-N.mp4) посеред статті.
+            # clips: [{n: 1..6, caption?}], до трьох у ряд. Відео має src і preload="none" (нічого не вантажиться, поки читач не натисне),
+            # а без скрипту лишаються рідні елементи керування; site.js (блок «Відео в статті») прибирає їх і показує власну кнопку.
+            # Підписи за замовчуванням ті самі, що в галереї «Атмосфера» на головній (там же й постери images/gal/10N_tall.webp).
+            VID_CAP = {1: 'Гості танцюють у червоному світлі', 2: 'Танцпол просто неба', 3: 'Повний двір у навушниках',
+                       4: 'Синє світло над танцполом', 5: 'Лазери й екран у залі', 6: 'Гості співають разом'}
+            play = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9.4 7 18.2 12 9.4 17z" fill="currentColor" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+            clips = b.get('clips') or [{'n': n} for n in range(1, 7)]
+            # Усі шість роликів у стрічці, що гортається (scroll-snap); b['clips'] лише задає порядок: перші ролики видно одразу.
+            figs = ''.join(
+                '<figure class="art-vid"><video controls playsinline preload="none" src="/video/web/silent-%d.mp4" poster="/images/gal/10%d_tall.webp" width="864" height="1536" aria-label="%s"></video>'
+                '<button class="art-vid-play" type="button" aria-label="Дивитися відео: %s">%s</button></figure>'
+                % (c['n'], c['n'], esc(c.get('caption') or VID_CAP[c['n']]), esc(c.get('caption') or VID_CAP[c['n']]), play)
+                for c in clips)
+            arrow = lambda d, p: '<button class="art-vids-btn" type="button" data-dir="%s" aria-label="%s"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' % (d, 'Попередні відео' if d == 'prev' else 'Наступні відео', p)
+            lead = '<p class="art-cards-lead">%s</p>' % inline(b['lead']) if b.get('lead') else ''
+            out.append('<section class="art-blk art-videos"><div class="art-cols"><h2>%s</h2>%s<div class="art-vids-wrap"><div class="art-vids" tabindex="-1">%s</div><div class="art-vids-nav">%s%s</div></div></div></section>'
+                       % (esc(b['title']), lead, figs, arrow('prev', 'M14.5 6 8.5 12l6 6'), arrow('next', 'M9.5 6l6 6-6 6')))
         elif t == 'photos':
             # Ряд із двох-трьох фото на ширину тексту (без плашки з цитатою), для живих кадрів посеред статті.
             n = len(b['images'])

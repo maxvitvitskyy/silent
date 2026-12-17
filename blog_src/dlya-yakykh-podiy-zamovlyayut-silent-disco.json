@@ -167,6 +167,31 @@
    ]
   },
   {
+   "type": "video",
+   "title": "Як це виглядає: Silent Disco на відео",
+   "lead": "Короткі відео з наших вечірок: так Silent Disco виглядає для гостей.",
+   "clips": [
+    {
+     "n": 4
+    },
+    {
+     "n": 2
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 1
+    },
+    {
+     "n": 5
+    },
+    {
+     "n": 6
+    }
+   ]
+  },
+  {
    "type": "text",
    "title": "Що з цього взяти для своєї події?",
    "marks": "icons",
@@ -244,7 +269,7 @@
  ],
  "date_iso": "2026-10-12",
  "seo_title": "Для яких подій замовляють Silent Disco | SILENT",
- "modified_iso": "2026-10-19",
+ "modified_iso": "2026-12-17",
  "og": "/images/blog/og-dlya-yakykh-podiy-zamovlyayut-silent-disco.jpg",
  "cta": {
   "title": "Побачили формат, який хотіли б спробувати?",

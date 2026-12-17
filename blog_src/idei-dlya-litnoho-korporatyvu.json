@@ -12,7 +12,7 @@
  "date": "14 листопада 2026",
  "read": "10 хв читання",
  "date_iso": "2026-11-14",
- "modified_iso": "2026-11-14",
+ "modified_iso": "2026-12-17",
  "cover": {
   "src": "/images/blog/litnii-korporatyv-terasa-na-dakhu.webp",
   "alt": "Літній корпоратив на терасі на даху: колеги танцюють у навушниках Silent Disco на заході сонця"
@@ -151,17 +151,27 @@
    ]
   },
   {
-   "type": "photos",
-   "images": [
+   "type": "video",
+   "title": "Як це виглядає: Silent Disco на відео",
+   "lead": "Короткі відео з наших вечірок: так Silent Disco виглядає для гостей.",
+   "clips": [
     {
-     "src": "/images/blog/litnii-korporatyv-sad-zolota-hodyna.webp",
-     "pos": "50% 45%",
-     "alt": "Колеги танцюють у навушниках у саду в золоту годину"
+     "n": 2
     },
     {
-     "src": "/images/blog/litnii-korporatyv-vechir-bilia-vody.webp",
-     "pos": "50% 45%",
-     "alt": "Вечірня частина літнього корпоративу на березі в світних навушниках"
+     "n": 3
+    },
+    {
+     "n": 6
+    },
+    {
+     "n": 1
+    },
+    {
+     "n": 4
+    },
+    {
+     "n": 5
     }
    ]
   },
@@ -208,6 +218,21 @@
    ],
    "foot": [
     "Розписувати кожну можливу ситуацію не треба. Достатньо знати, хто ухвалює рішення, якщо піде дощ чи зміниться час, і як команда про це дізнається."
+   ]
+  },
+  {
+   "type": "photos",
+   "images": [
+    {
+     "src": "/images/blog/litnii-korporatyv-sad-zolota-hodyna.webp",
+     "pos": "50% 45%",
+     "alt": "Колеги танцюють у навушниках у саду в золоту годину"
+    },
+    {
+     "src": "/images/blog/litnii-korporatyv-vechir-bilia-vody.webp",
+     "pos": "50% 45%",
+     "alt": "Вечірня частина літнього корпоративу на березі в світних навушниках"
+    }
    ]
   },
   {

@@ -6325,3 +6325,50 @@ function orderExperience(name, opts){
     window.addEventListener('resize', measure, { passive: true });
   });
 })();
+
+/* Відео в статті (.art-vids): рідні елементи керування ховаємо до першого натискання на лаймову кнопку, потім показуємо назад.
+   Одночасно грає один ролик: запуск наступного зупиняє попередній, так само й вихід ролика зі стрічки (прогорнули геть).
+   Після кінця ролик повертається на постер. Кнопки листання гортають стрічку на одну «сторінку» (скільки роликів у кадрі). */
+(function () {
+  const wraps = document.querySelectorAll('.art-vids-wrap');
+  if (!wraps.length) return;
+  const stopOthers = (root, cur) => root.querySelectorAll('video').forEach(v => { if (v !== cur && !v.paused) v.pause(); });
+  wraps.forEach(w => {
+    const rail = w.querySelector('.art-vids'), prev = w.querySelector('[data-dir="prev"]'), next = w.querySelector('[data-dir="next"]');
+    if (!rail) return;
+    w.classList.add('is-js');
+    rail.querySelectorAll('.art-vid').forEach(f => {
+      const v = f.querySelector('video'), b = f.querySelector('.art-vid-play');
+      if (!v || !b) return;
+      f.classList.add('is-js');
+      v.controls = false;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.art-vid video').forEach(o => { if (o !== v && !o.paused) o.pause(); });
+        v.controls = true;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => { v.controls = true; });
+      });
+      v.addEventListener('play', () => { f.classList.add('is-playing'); document.querySelectorAll('.art-vid video').forEach(o => { if (o !== v && !o.paused) o.pause(); }); });
+      v.addEventListener('ended', () => { f.classList.remove('is-playing'); v.controls = false; v.currentTime = 0; v.load(); });
+    });
+    // Ролик, що вийшов зі стрічки більш ніж наполовину, ставимо на паузу.
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio < 0.4) { const v = e.target.querySelector('video'); if (v && !v.paused) v.pause(); } }), { root: rail, threshold: [0, 0.4] });
+      rail.querySelectorAll('.art-vid').forEach(f => io.observe(f));
+    }
+    const step = () => { const f = rail.querySelector('.art-vid'); return f ? f.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : rail.clientWidth; };
+    const per = () => Math.max(1, Math.round(rail.clientWidth / step()));
+    const sync = () => {
+      if (prev) prev.disabled = rail.scrollLeft <= 2;
+      if (next) next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+      w.classList.toggle('can-prev', rail.scrollLeft > 2);
+      w.classList.toggle('can-next', rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 2);
+    };
+    if (prev) prev.addEventListener('click', () => rail.scrollBy({ left: -step() * per(), behavior: 'smooth' }));
+    if (next) next.addEventListener('click', () => rail.scrollBy({ left: step() * per(), behavior: 'smooth' }));
+    let t = 0;
+    rail.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+  });
+})();
